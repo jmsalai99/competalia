@@ -13,6 +13,8 @@ def descuento(base_eur: str, porcentaje: int) -> Decimal:
     base = Decimal(base_eur)
     if base < 0:
         raise ValueError("La base debe ser no negativa")
+    if not 0 <= porcentaje <= 100:
+        raise ValueError("El descuento debe estar entre 0 y 100 %")
     neto = base * (Decimal(100) - Decimal(porcentaje)) / Decimal(100)
     return neto.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
