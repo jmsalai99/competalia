@@ -1,0 +1,1 @@
+Lee AYUDA.md y edita únicamente ese archivo. Añade una frase que indique que se necesita Python 3 con Tkinter. Deja las instrucciones de uso como estaban. Termina con una frase corta.

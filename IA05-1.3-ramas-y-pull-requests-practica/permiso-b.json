@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Read(/AYUDA.md)", "Edit(/AYUDA.md)"],
+    "deny": ["Bash", "PowerShell", "Write", "Read(//**/.env*)"]
+  }
+}
