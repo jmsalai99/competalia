@@ -40,7 +40,36 @@ Para observar los hechos, ejecuté `revisado/importar.py` sobre CSV de prueba cr
 - **Informe por fila:** `Fila N: ESTADO[: motivo]`.
   - `N` es la línea física del archivo donde empieza la fila; la cabecera es la línea 1 (Propuesta). Hoy, si hay una línea en blanco o un campo entre comillas con salto de línea, la numeración se desplaza (ver 2.2).
   - Los estados posibles son `CREADA`, `DUPLICADA` e `INCOMPLETA`.
-- **Resumen final:** total de filas leídas y número de filas por estado (Propuesta).
+- **Resumen final:** total de filas leídas, número de filas por estado y líneas en blanco ignoradas (Propuesta).
+
+### 1.4 Contrato por fila
+
+Cada fila de datos produce **exactamente una** línea de informe y **un único** efecto sobre la agenda. Las líneas totalmente en blanco no son filas: no se informan, pero cuentan en el resumen. Si hay un error de archivo (2.1), no se informa ninguna fila. *(Propuesta. Hoy, con un archivo en Latin-1, se informan filas antes de que el programa falle.)*
+
+Orden de evaluación de cada fila:
+1. **¿Está incompleta?** Si sí, sale `INCOMPLETA` con **un solo** motivo, el primero que se cumpla de esta lista: «fila vacía», «falta el correo», «correo no válido», «falta el nombre».
+2. **¿Es un duplicado?** Si sí, sale `DUPLICADA`.
+3. **En otro caso**, sale `CREADA`.
+
+| Estado | Cuándo | Efecto en la agenda | Formato | Estado de la regla |
+|---|---|---|---|---|
+| `INCOMPLETA` | Falta el correo o el nombre, o el correo no es válido (2.2). | Ninguno | `Fila N: INCOMPLETA: <motivo>` | Hecho: se evalúa primero y no tiene efecto. Propuesta: el motivo, su orden y la validación del correo. |
+| `DUPLICADA` | El correo normalizado ya está en la agenda, o ya salió `CREADA` en una fila anterior del mismo lote. Una fila anterior `INCOMPLETA` con ese correo **no** cuenta. | Caso ficticio: ninguno. Caso real: lo que decida Producto (pregunta 10). | `Fila N: DUPLICADA[: se conserva «X», se descarta «Y»]` | Ya en la agenda: Decidido en el caso ficticio. Mismo lote: Hecho, pendiente de confirmar (pregunta 3). Formato: Propuesta (pregunta 4). |
+| `CREADA` | Correo no vacío y nuevo, y nombre no vacío. Lo de «correo válido» depende de la pregunta 2. | Añade un contacto `correo: nombre`. | `Fila N: CREADA` | Hecho; validación del correo: Propuesta |
+
+Este contrato **no tiene** un estado `ACTUALIZADA`. Si Producto decide sobrescribir (pregunta 10), habrá que añadirlo con su propio estado, su efecto y su formato de informe, y revisar el apartado 1.5.
+
+### 1.5 Qué queda sin modificar
+
+Hoy `importar.py` no guarda la agenda en disco, así que estas garantías se comprueban sobre la agenda en memoria. Tendrán que seguir cumpliéndose cuando se guarde.
+
+| Garantía | Estado |
+|---|---|
+| Los contactos de la agenda que no aparecen en el lote se conservan. La importación solo añade; no sincroniza ni sustituye la agenda. | Hecho |
+| El nombre de un contacto existente no cambia, venga lo que venga en el CSV. | Decidido **solo en el caso ficticio**. En un caso real depende de la pregunta 10. |
+| Una fila con un correo existente y el nombre vacío (o solo con espacios, o sin la coma) no vacía ni borra el contacto. | Hecho (comprobado: Alicia se conserva). El motivo «falta el nombre» en el informe es Propuesta. |
+| Un archivo con solo la cabecera o de 0 bytes no modifica la agenda. Tampoco un error de archivo. | Hecho (solo cabecera y 0 bytes); Propuesta (errores de archivo) |
+| Ninguna fila borra contactos, ni por falta de datos ni por ningún otro motivo. | Hecho (el código no elimina claves); lo exige el criterio de aceptación (apartado 9) |
 
 ## 2. Errores
 
@@ -54,7 +83,7 @@ La columna «Especificado» de 2.1 y 2.2 tiene estado **Propuesta**, salvo que s
 | No está en UTF-8 (por ejemplo, Latin-1) | `UnicodeDecodeError` con traza. En un archivo grande, antes de la traza ya se han informado filas como `CREADA`. | `CODIFICACION`: mensaje claro, sin informes de fila parciales. La agenda no cambia. |
 | Archivo de 0 bytes, sin cabecera | No informa nada y la agenda no cambia | `VACIO`: «archivo sin cabecera». La agenda no cambia. **Pendiente:** ¿es un error o se acepta como lote vacío? |
 | Cabecera incorrecta (`correo,nombre`, separador `;`) | Todas las filas salen `INCOMPLETA` | `ESQUEMA`: dice qué columnas faltan. No se procesa ninguna fila. |
-| CSV con BOM | Todas las filas salen `INCOMPLETA`, porque la cabecera se lee como `﻿email` | Se lee correctamente (ver 1.1). |
+| CSV con BOM | Todas las filas salen `INCOMPLETA`, porque la cabecera se lee como `\ufeffemail` | Se lee correctamente (ver 1.1). |
 | `agenda.json` no existe o no es JSON válido | Error de Python con traza | `AGENDA`: mensaje claro. No se importa nada. |
 | `agenda.json` es JSON válido pero no un objeto (por ejemplo, `[]`) | `TypeError` con traza | `AGENDA`: «la agenda debe ser un objeto correo → nombre». |
 | Faltan argumentos en la línea de órdenes | `IndexError` con traza | `USO`: indica cómo se llama al programa. |
@@ -78,10 +107,10 @@ Ninguna fila con error modifica la agenda.
 | Regla | Estado |
 |---|---|
 | El identificador es el correo normalizado: `PEDIDOS@example.test` y `pedidos@example.test` son el mismo contacto. | Decidido; implícito en `comprobar.py` |
-| Si el correo ya existe en la agenda, se conserva el contacto existente y la fila sale `DUPLICADA`. | Decidido |
+| Si el correo ya existe en la agenda, se conserva el contacto existente y la fila sale `DUPLICADA`. | Decidido **solo en el caso ficticio** (LEEME.txt, paso 3). En un caso real está pendiente de Producto, y el contrato no presupone conservar ni sobrescribir. |
 | Si dos filas del mismo lote tienen el mismo correo, gana la primera y la segunda sale `DUPLICADA`. | Hecho; **pendiente de confirmar** |
 | Un `DUPLICADA` con un nombre distinto del guardado indica el nombre que se descarta: `DUPLICADA: se conserva «Alicia», se descarta «Nombre del CSV»`. | Propuesta |
-| Nunca se borran contactos ni se modifican nombres existentes. | Decidido |
+| Nunca se borran contactos. Ni la falta de datos en una fila ni la ausencia de un contacto en el lote provocan una eliminación. | Hecho; lo exige el criterio de aceptación (apartado 9) |
 | Las claves de la agenda se comparan normalizadas igual que el correo del CSV. Hoy una clave `PEDIDOS@…` en la agenda no coincide con el correo del CSV y se crea un segundo contacto. | Propuesta |
 | Las filas válidas se aplican aunque otras filas tengan errores. Un error de archivo, en cambio, no aplica nada. | Hecho (filas); Propuesta (archivo) |
 
@@ -103,7 +132,7 @@ Agenda de partida: la de `revisado/agenda.json`, con `pedidos@example.test` (Ali
 
 | # | Entrada | Resultado esperado | Cubierto hoy |
 |---|---|---|---|
-| 1 | `lote.csv` del ejercicio | `DUPLICADA`, `CREADA`, `INCOMPLETA`. Solo se añade Ángela. | Sí (`comprobar.py`) |
+| 1 | `lote.csv` del ejercicio | `DUPLICADA`, `CREADA`, `INCOMPLETA`. Solo se añade Ángela. Alicia y `soporte@example.test`, que no aparece en el lote, se conservan. | Sí (`comprobar.py`) |
 | 2 | El mismo lote por segunda vez | `DUPLICADA`, `DUPLICADA`, `INCOMPLETA`. La agenda no cambia. | Sí |
 | 3 | `vacio.csv` (solo cabecera) | Ninguna fila. La agenda no cambia. | Sí |
 | 4 | Archivo de 0 bytes | Según la decisión pendiente: `VACIO` o ninguna fila. La agenda no cambia. | No |
@@ -121,6 +150,10 @@ Agenda de partida: la de `revisado/agenda.json`, con `pedidos@example.test` (Ali
 | 16 | Agenda con la clave `PEDIDOS@example.test` y una fila `pedidos@example.test` | `DUPLICADA`. No se crea un segundo contacto. | No |
 | 17 | `agenda.json` con `[]` | `AGENDA`. No se importa nada. | No |
 | 18 | Nombre `"Ana María"` entre comillas y partido en dos líneas | La fila siguiente conserva su número de línea real | No |
+| 19 | `pedidos@example.test` con el nombre vacío, solo con espacios o sin la coma | `INCOMPLETA: falta el nombre`. Alicia se conserva. | No. Comprobado a mano: hoy sale `INCOMPLETA` sin motivo y Alicia se conserva. |
+| 21 | `nuevo@example.invalid,` seguida de `nuevo@example.invalid,Ana` | `INCOMPLETA: falta el nombre` y después `CREADA` | No (comprobado a mano: es lo que pasa hoy) |
+| 22 | `no-es-correo,` (correo no válido y sin nombre) | `INCOMPLETA: correo no válido` | No |
+| 20 | Lote con un solo contacto nuevo | `CREADA`. Todos los contactos anteriores se conservan. | Parcial (caso 1) |
 
 ## 6. Qué tiene que confirmar Producto
 
@@ -133,10 +166,11 @@ Agenda de partida: la de `revisado/agenda.json`, con `pedidos@example.test` (Ali
 7. Si una cabecera en mayúsculas se acepta.
 8. Si el correo también se normaliza a NFC y si los espacios internos lo invalidan.
 9. Si las claves de una agenda ya existente se normalizan al compararlas.
+10. **En un caso real**, qué se hace cuando el correo ya existe: conservar el contacto (como en el caso ficticio), sobrescribirlo o aplicar otra regla. De esta respuesta dependen el efecto de `DUPLICADA` (1.4) y la segunda garantía de 1.5.
 
 ## 7. Fuera de alcance
 
-Fusionar o actualizar nombres, borrar contactos, importar otros campos (teléfono y demás), y deshacer una importación.
+Fusionar nombres, borrar contactos, importar otros campos (teléfono y demás), y deshacer una importación. Sobrescribir nombres solo entra en el alcance si Producto lo decide (pregunta 10).
 
 ## 8. Segunda lectura
 
@@ -153,4 +187,39 @@ La hizo un revisor independiente. Solo usó este documento, `revisado/` y LEEME.
   7. La columna «Especificado» no indicaba su estado.
   8. Faltaban casos: cabecera en mayúsculas, claves de la agenda sin normalizar, agenda que no es un objeto, campos con salto de línea, espacios internos en el correo, NFC en el correo y argumentos ausentes.
   9. Dos puntos dictaban implementación: la escritura atómica y el hash. Ahora describen el comportamiento esperado.
-- **Resultado tras corregir:** especificación lista para que Producto responda las 9 preguntas del apartado 6 antes de proponer implementación.
+- **Resultado tras corregir:** especificación lista para que Producto responda las preguntas del apartado 6 antes de proponer implementación. Eran 9; la pregunta 10 se añadió en la revisión del apartado 10.
+
+## 9. Criterio sectorial de aceptación
+
+> El contrato decide explícitamente cómo informar cada fila y qué queda sin modificar. No presupone una política de sobrescritura ni elimina registros por ausencia de datos.
+
+| Requisito | ¿Se cumple? | Dónde |
+|---|---|---|
+| Decide explícitamente cómo informar cada fila | **En estructura, sí:** cada fila tiene un estado, un orden de evaluación, un motivo único y un formato; están definidos las líneas en blanco y los errores de archivo. **En decisión, todavía no:** el motivo, el formato del duplicado, el tratamiento de los errores de archivo y la validación del correo son propuestas pendientes de Producto (preguntas 1-4 y 6). | 1.3, 1.4, 2.1, 2.2 |
+| Decide qué queda sin modificar | **Sí.** Hay una lista de garantías y cada estado tiene su efecto. La garantía de no cambiar nombres solo está decidida para el caso ficticio. | 1.4, 1.5 |
+| No presupone una política de sobrescritura | **Sí, tras la corrección.** El efecto de `DUPLICADA` y la garantía sobre los nombres quedan limitados al caso ficticio. Para un caso real están pendientes (pregunta 10), y no existe `ACTUALIZADA` sin una decisión explícita. | 1.4, 1.5, 3, 6 |
+| No elimina registros por ausencia de datos | **Sí.** Una fila sin nombre no vacía el contacto, un contacto que falta en el lote no se borra y un archivo vacío no cambia nada. | 1.5, 3, casos 1, 3, 19 y 20 |
+
+**Resultado:**
+- **La especificación cumple el criterio en estructura.** Cada fila y cada efecto están definidos, sin presuponer sobrescritura ni borrado. No podrá aceptarse como contrato cerrado hasta que Producto responda las preguntas del apartado 6, en especial la 10.
+- **El código actual, `revisado/importar.py`:**
+  - No sobrescribe y no borra, pero también es porque no guarda la agenda en disco: «no modifica» se cumple sin mérito.
+  - No da el motivo de `INCOMPLETA`.
+  - Desplaza la numeración con líneas en blanco o campos con salto de línea.
+  - Informa filas antes de fallar con un archivo en Latin-1.
+  - Solo 3 de los 22 casos están automatizados.
+
+## 10. Segunda lectura de los apartados 1.4, 1.5 y 9
+
+La hizo un revisor independiente, que solo usó este documento, `revisado/` y LEEME.txt, y comprobó ejecutando el importador. Veredicto: **corregir**.
+
+- **Confirmó:** `INCOMPLETA` se evalúa antes que el duplicado; los contactos ausentes del lote se conservan; un archivo con solo la cabecera o de 0 bytes no cambia nada; el código no borra; y el caso 19 (Alicia se conserva).
+- **Objeciones, todas ya corregidas en este documento:**
+  1. 1.4 y 1.5 imponían conservar sin limitarlo al caso ficticio, así que el documento sí presuponía una política. Ahora queda limitado al caso ficticio y se añade la pregunta 10.
+  2. El estado «Hecho» se mezclaba con propuestas: el motivo de `INCOMPLETA` y la validación del correo. Ahora están separados.
+  3. Faltaba decidir el orden en un lote con `x,` seguida de `x,Nuevo`, y el motivo cuando hay dos fallos a la vez. Ahora el orden de evaluación y el motivo único están definidos, y se añaden los casos 21 y 22.
+  4. El párrafo inicial de 1.4 no tenía estado. Ahora es Propuesta y menciona el caso Latin-1.
+  5. En 1.4, el duplicado figuraba como «Decidido» aunque el caso dentro del lote y el formato siguen abiertos. Ahora se distingue.
+  6. La regla «Nunca se borran» decía «Decidido» sin base en LEEME. Ahora se apoya en el criterio de aceptación.
+  7. El apartado 7 dejaba fuera de alcance «actualizar nombres» mientras la sobrescritura seguía abierta. Ahora es coherente.
+  8. El apartado 9 exageraba el cumplimiento y no decía que el código no guarda la agenda. Ahora está matizado.
