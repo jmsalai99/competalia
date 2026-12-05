@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3 y 1.4). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4 y 2.1). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -20,6 +20,12 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 | [Una práctica para seis perfiles](IA05-1.4-practica-seis-perfiles-v2/README.md) | Repetir el método en seis perfiles: backend, frontend, QA, DevOps, datos y soporte | [00-EMPIEZA-AQUI.md](IA05-1.4-practica-seis-perfiles-v2/00-EMPIEZA-AQUI.md) |
 | [Reto · Cinco preguntas](IA05-1.4-reto-cinco-preguntas-imprenta-practica/README.md) | Las cinco preguntas que haría una persona recién incorporada, respondidas con pruebas | [Ficha.md](IA05-1.4-reto-cinco-preguntas-imprenta-practica/Ficha.md) |
 
+## Lección 2.1
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
+
 ## Requisitos
 
 - Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior.
@@ -28,4 +34,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 
 ## Contribuir
 
-Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado. Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
+Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
