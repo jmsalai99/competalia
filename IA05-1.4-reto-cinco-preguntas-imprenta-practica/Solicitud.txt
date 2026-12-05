@@ -1,0 +1,5 @@
+Lee app.py, presupuesto.py y lote.py. Haz exactamente cinco preguntas cortas
+en español, una por línea, como si acabaras de incorporarte a esta imprenta.
+En ese orden, pregunta por cómo ejecutar el programa, cómo indicar un plazo
+normal, qué ocurre si falta el plazo, dónde se aplica el recargo y si el
+lote comparte el cálculo. No respondas, no edites y no presupongas reglas.
