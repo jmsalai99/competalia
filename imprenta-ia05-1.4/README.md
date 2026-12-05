@@ -4,6 +4,18 @@ Caso ficticio. Se hereda una aplicación que cotiza encargos
 de impresión. El equipo quiere decidir qué hacer cuando el
 plazo falta. Primero conviene averiguar qué ocurre hoy.
 
+## Documentación del proyecto
+
+| Archivo | Contenido |
+| --- | --- |
+| [MAPA_PROYECTO.md](MAPA_PROYECTO.md) | El flujo del plazo y el recargo, con referencias, riesgo, evidencia y la decisión pendiente |
+| [CLAUDE.md](CLAUDE.md) | Precauciones antes de tocar `app.py`, `presupuesto.py` y `lote.py` |
+| [test_presupuesto.py](test_presupuesto.py) | Pruebas de caracterización: 5000 céntimos con plazo normal y 7000 sin plazo. Se ejecutan con `python -m unittest -v` |
+| [importacion_contactos/REGISTRO_IMPORTACION.md](importacion_contactos/REGISTRO_IMPORTACION.md) | Registro de pruebas del importador de contactos (la parte «Lleva el método a tu trabajo») |
+| [pregunta.txt](pregunta.txt) · [test_encargo.txt](test_encargo.txt) · [transferencia.txt](transferencia.txt) · [practica_final.txt](practica_final.txt) | Los encargos y enunciados que usa la práctica |
+
+Pendiente de negocio: decidir si un pedido sin plazo debe pagar el recargo de 20 EUR (`presupuesto.py:2`).
+
 ## Repite la práctica
 
 1. Descomprime el ZIP y abre una terminal en esta carpeta. Necesitas
