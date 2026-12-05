@@ -13,14 +13,56 @@ Análisis de lectura del programa de presupuestos de la imprenta. No se ha modif
 
 Dependencias: solo `argparse` (librería estándar) y `presupuesto.calcular`.
 
+## Entrada del plazo
+
+El plazo llega a `calcular` por dos vías, y solo la primera lo valida.
+
+### 1. Línea de comandos: `app.py`
+
+- **Definición:** `app.py:7`, `parser.add_argument("--plazo", choices=("normal", "urgente"))`. Es opcional y no tiene `default`, así que sin la opción vale `None`.
+- **Lectura:** `app.py:8`, `args = parser.parse_args()`.
+- **Paso al cálculo:** `app.py:9`, `calcular(args.copias, args.plazo)`.
+- **Validación:** la hace `argparse`. Solo admite `normal`, `urgente` o la ausencia de la opción.
+
+| Orden | Resultado |
+|---|---|
+| `python app.py 100 --plazo normal` | 50.00 EUR |
+| `python app.py 100 --plazo urgente` | 70.00 EUR |
+| `python app.py 100` | 70.00 EUR (`None` pasa a ser urgente) |
+| `python app.py 100 --plazo express` | Error de `argparse`, código de salida 2 |
+| `python app.py 100 --plazo` (sin valor) | Error de `argparse`, código de salida 2 |
+
+### 2. Lote: `lote.py`
+
+- **Origen:** `lote.py:3`, valores fijos en el diccionario `pedidos`.
+- **Paso al cálculo:** `lote.py:5`, `calcular(copias, plazo)`, desde el bucle de `lote.py:4`.
+- **Validación:** ninguna. El valor llega tal cual a `calcular`.
+
+### Tratamiento dentro de `calcular`
+
+`presupuesto.py:2` y `presupuesto.py:4` deciden el recargo sin validar el valor:
+
+| `plazo` recibido | Se trata como | Céntimos (100 copias) |
+|---|---|---|
+| `"normal"` | normal | 5000 |
+| `"urgente"` | urgente | 7000 |
+| `None` | urgente (`presupuesto.py:2`) | 7000 |
+| `""` (cadena vacía) | urgente (`presupuesto.py:2`) | 7000 |
+| `"Urgente"` (mayúscula) | normal: no coincide con `"urgente"` | 5000 |
+| `"express"` (valor desconocido) | normal: no coincide con `"urgente"` | 5000 |
+
+Los valores de esta tabla se obtuvieron llamando a `calcular` directamente.
+
 ## Referencias revisadas
 
 | Archivo:línea | Qué contiene |
 |---|---|
 | `app.py:3` | `from presupuesto import calcular` |
-| `app.py:7` | Opción `--plazo`, opcional, `choices=("normal", "urgente")` |
+| `app.py:7` | Opción `--plazo`, opcional, `choices=("normal", "urgente")`, sin `default` |
+| `app.py:8` | `args = parser.parse_args()` |
 | `app.py:9` | Llamada a `calcular(args.copias, args.plazo)` |
 | `presupuesto.py:2` | `plazo = plazo or "urgente"` |
+| `presupuesto.py:4` | `if plazo == "urgente":` (comparación exacta, distingue mayúsculas) |
 | `presupuesto.py:5` | `return base + 2000` (recargo) |
 | `lote.py:1` | `from presupuesto import calcular` |
 | `lote.py:5` | Llamada a `calcular(copias, plazo)` dentro del bucle |
@@ -30,6 +72,7 @@ Solo se leyeron estos tres archivos del programa.
 ## Riesgo
 
 - **Principal: plazo ausente = urgente.** Si falta el plazo, se cobra el recargo de 20 EUR sin avisar. Afecta a la línea de comandos (`python app.py 100`) y al pedido `A-02` del lote.
+- **Secundario: `calcular` no valida el plazo.** Solo `argparse` (`app.py:7`) filtra los valores. Desde `lote.py` o cualquier otro llamador, un valor mal escrito (`"Urgente"`, `"express"`) se cobra como normal sin avisar.
 - **Secundario: no se validan las copias.** Se aceptan cero y números negativos. Según el código, `calcular(-10, "urgente")` daría 1500 céntimos; no se ha ejecutado.
 - **Entorno:** la anotación `str | None` necesita Python 3.10 o superior. La ejecución funcionó, así que la versión instalada lo cumple.
 
