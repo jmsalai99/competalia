@@ -5,8 +5,10 @@
 Abre original/Ficha.md. En una terminal en la carpeta original ejecuta:
     python comprobar.py base
     python comprobar.py candidata
-La candidata falla con el plazo vacío: ofrece 50 EUR cuando la prueba espera 70 EUR.
-Pide al responsable de negocio que confirme la regla antes de aprobar el cambio.
+La candidata fallaba con el plazo vacío: ofrecía 50 EUR cuando la prueba espera 70 EUR.
+Negocio confirmó que un pedido sin plazo se presupuesta como urgente (70 EUR),
+así que se descartó el cambio y la candidata se corrigió. Además, se añadió una
+prueba de plazo urgente. Ahora las dos ejecuciones dan 3 pruebas correctas.
 
 ## 2. Haz la comparación
 
