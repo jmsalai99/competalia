@@ -20,4 +20,4 @@ Extrae el ZIP, abre una terminal aquí y usa Python 3. El caso de catering es fi
 
 | Mi caso | Fuente o versión | Entrada habitual y límite | Salida observada | Decisión y responsable |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| Una petición de modificación llega sin cantidad: hay que conservar el pedido existente | Pendiente: documento, versión y línea donde está escrita la regla | Habitual: la petición trae una cantidad y se aplica. Límite: la cantidad está vacía y se conserva la del pedido, no se guarda 0 | Pendiente: ejecutar el borrador con las dos entradas | Pendiente: aceptar o pedir cambios, y quién decide si el 0 tiene un significado válido |

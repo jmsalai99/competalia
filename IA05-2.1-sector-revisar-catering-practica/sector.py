@@ -5,7 +5,8 @@ parser.add_argument("paso",choices=("fuente","comparar","decision"))
 args=parser.parse_args()
 
 def propuesta(original,entrada):
-    return int(entrada or 0)
+    # F1, línea 2: si la modificación no indica comensales, se conserva el pedido.
+    return original if entrada=="" else int(entrada)
 
 def esperado(original,entrada):
     return original if entrada=="" else int(entrada)
@@ -24,4 +25,4 @@ elif args.paso=="comparar":
 else:
     print("Lista de revisión: comprueba campos vacíos antes de guardar una modificación.")
     print("Fuente: F1, línea 2. Reproducción: python sector.py comparar")
-    print("Decisión: pedir cambios. El borrador convertiría 12 comensales en 0.")
+    print("Decisión: cambios aplicados. Con la entrada vacía, el borrador conserva 12 comensales; falta que una persona acepte.")
