@@ -1,0 +1,1 @@
+Lee Cambios.txt y Plantilla-PR.md en solo lectura. Revisa tres borradores separados. Devuelve tres líneas breves, una por PR, con el hallazgo verificable y aceptar o pedir cambios. No hagas cambios ni instales paquetes.

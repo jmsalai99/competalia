@@ -1,0 +1,5 @@
+- **PR-01: pedir cambios.** El umbral pasa de `>= 10` a `>= 5`, y la política del equipo fija el descuento del 10 % desde 10 unidades. Con 5 unidades a 10 EUR el importe sería 45 EUR en vez de 50 EUR.
+- **PR-02: pedir cambios.** Añade `paquete-catering-demo==1.0`, pero solo está autorizada la biblioteca estándar de Python. Hay que quitar la dependencia.
+- **PR-03: aceptar.** El README propone `python calcular.py --ayuda`, igual que el contrato de CLI. `calcular.py:2` implementa esa opción y el PR no cambia código.
+
+No ejecuté nada. Solo leí los archivos.

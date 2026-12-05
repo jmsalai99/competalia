@@ -1,0 +1,18 @@
+# Tres propuestas de revisión ficticias
+
+Política del equipo: el descuento del 10 % empieza en 10 unidades inclusive.
+Dependencias autorizadas: solo la biblioteca estándar de Python.
+Guía: el comando real de diagnóstico aparece en el contrato de CLI.
+
+PR-01 · Cambio de descuento (precio unitario de 10 EUR)
+- Original: if unidades >= 10: importe *= 0.90
++ Candidata: if unidades >= 5: importe *= 0.90
+
+PR-02 · Dependencias
++ paquete-catering-demo==1.0
+No hay dependencia nueva autorizada. El nombre es ficticio y no se instala.
+
+PR-03 · Documentación
+Contrato de CLI: python calcular.py --ayuda
+README propuesto: python calcular.py --ayuda
+No propone cambiar el código.
