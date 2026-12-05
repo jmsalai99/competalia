@@ -19,6 +19,9 @@ class Presupuestos(unittest.TestCase):
     def test_plazo_vacio(self):
         self.assertEqual(self.importe(), "Presupuesto: 70.00 EUR")
 
+    def test_plazo_urgente(self):
+        self.assertEqual(self.importe("--plazo", "urgente"), "Presupuesto: 70.00 EUR")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

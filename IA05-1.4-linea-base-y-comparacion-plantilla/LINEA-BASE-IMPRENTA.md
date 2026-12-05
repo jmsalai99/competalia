@@ -32,11 +32,18 @@ Si no se indica plazo, `base` aplica el recargo urgente (+20 EUR) y `candidata` 
 
 > En los presupuestos de imprenta, cuando el pedido no indica plazo, el sistema actual lo cobra como **urgente**: 100 copias cuestan 70 EUR. Hay una propuesta para cobrarlo como **normal**, que serían 50 EUR. ¿Qué plazo debe aplicarse por defecto a un pedido sin plazo? Si cambia a normal, ¿desde qué fecha se aplica y qué hacemos con los presupuestos ya emitidos sin plazo?
 
-Respuesta de negocio: **pendiente**.
+Respuesta de negocio (2026-12-05): **sin plazo = urgente**. Se mantiene la regla de `base` (100 copias = 70 EUR).
+
+**Aplicado (opción A):** en `candidata/presupuesto.py:2`, `plazo or "normal"` vuelve a ser `plazo or "urgente"`. Resultado: `comprobar.py base` y `comprobar.py candidata` dan 2/2 OK, `diff -r base candidata` no muestra diferencias y el lote A-02 vuelve a 70,00 EUR. El «cambio ensayado» queda descartado. `comprobar.py` no se ha tocado.
+
+**Prueba añadida (2026-12-05):** `test_plazo_urgente` en `comprobar.py` espera 70,00 EUR con `--plazo urgente`. `base` y `candidata` dan 3/3 OK. En una copia con el recargo roto, la prueba falla, así que detecta el error.
+
+Siguen abiertas las preguntas sobre el texto vacío, el recargo fijo y las 0 copias.
 
 ## 4. Decisión
 
 - **Decisión:** **detener** `candidata`. Se conserva `base` como línea base, en línea con «original/Ficha.md».
+  **Resuelto el 2026-12-05:** negocio confirma «urgente» y se aplica la opción A (ver apartado 3).
 - **Evidencia:** `comprobar.py candidata` falla en `test_plazo_vacio` (50 EUR frente a 70 EUR) y el lote A-02 baja de 70 a 50 EUR. El diff muestra una sola línea cambiada.
 - **Qué desbloquea el cambio:**
   - Si negocio confirma «urgente» por defecto, se descarta `candidata`.

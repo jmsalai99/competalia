@@ -45,11 +45,19 @@ Preguntas asociadas:
 3. ¿El recargo urgente es un importe fijo de 20 EUR o depende del número de copias?
 4. ¿Se admite un pedido de 0 copias? Hoy `base` lo presupuesta en 20 EUR.
 
-Respuesta de negocio: **pendiente**.
+Respuesta de negocio (2026-12-05): **sin plazo = urgente**. Se mantiene la regla de `base` (100 copias = 70 EUR).
+
+**Aplicado (opción A):** en `candidata/presupuesto.py:2`, `plazo or "normal"` vuelve a ser `plazo or "urgente"`. Resultado: `comprobar.py base` y `comprobar.py candidata` dan 2/2 OK, `diff -r base candidata` no muestra diferencias y el lote A-02 vuelve a 70,00 EUR. El «cambio ensayado» queda descartado. `comprobar.py` no se ha tocado.
+
+**Prueba añadida (2026-12-05):** `test_plazo_urgente` en `comprobar.py` espera 70,00 EUR con `--plazo urgente`. `base` y `candidata` dan 3/3 OK. En una copia con el recargo roto, la prueba falla, así que detecta el error.
+
+Siguen abiertas las preguntas sobre el texto vacío, el recargo fijo y las 0 copias.
 
 ## Decisión
 
 **Detener** `candidata` hasta que negocio confirme la regla. Coincide con «Ficha.md».
+
+**Resuelto el 2026-12-05:** negocio confirma «urgente». Se descarta el cambio y se aplica la opción A (ver la respuesta de negocio más arriba).
 - Si confirma «urgente», se descarta `candidata`.
 - Si confirma «normal», se actualiza `comprobar.py:20` a 50,00 EUR, citando esa confirmación, se añade una prueba de plazo urgente y se vuelven a ejecutar las dos versiones.
 

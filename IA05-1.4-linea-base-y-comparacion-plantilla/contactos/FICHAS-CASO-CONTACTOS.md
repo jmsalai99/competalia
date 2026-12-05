@@ -92,3 +92,48 @@ La hizo un revisor independiente, que solo usó esta ficha y los archivos citado
   3. La fila incompleta no informa del motivo. Ahora figura como PARCIAL.
   4. La condición de 6/6 solo sirve para el lote de prueba, y el código no valida las columnas. Las dos cosas se han añadido a la condición de detención.
 - Resultado tras corregir: se mantiene **aceptar «revisado»** para el caso ficticio. Queda pendiente que el informe de `INCOMPLETA` diga el motivo.
+
+## 5. Comprobar la fuente y limitar la conclusión
+
+Antes de autorizar el uso del resultado de `revisado`, cada dato del que depende la decisión se localiza en su fuente. Se comprueba su unidad y su periodo, y solo se repite el paso afectado: `comprobar.py` sobre una copia de `revisado`.
+
+### 5.1 Dato por dato
+
+| Dato que usa la decisión | Dónde está en la fuente | Unidad o formato | Periodo o versión | Estado |
+|---|---|---|---|---|
+| La fila 2 tiene el correo `PEDIDOS@example.test` | `lote.csv`, línea 2 | Texto. Solo coincide con la agenda si se pasa a minúsculas (`importar.py:10`). | Sin fecha | **Respaldado** |
+| La agenda ya tiene `pedidos@example.test` → «Alicia» | `agenda.json`, línea 2 | Clave = correo, valor = nombre | **Sin fecha ni versión** | Respaldado como dato. **No consta** que sea la agenda vigente en el momento de importar. |
+| La fila 3 es «Ángela», con tilde | `lote.csv`, línea 3, bytes `c3 81` | UTF-8, «Á» compuesta (NFC) | Sin fecha | **Respaldado** |
+| La fila 4 no tiene correo | `lote.csv`, línea 4 (`,Sin correo`) | Campo vacío, no un espacio | — | **Respaldado** |
+| `vacio.csv` solo tiene la cabecera | `vacio.csv`, línea 1 | — | — | **Respaldado** |
+| Los datos de `inicial` y `revisado` son los mismos | `cmp` de `lote.csv`, `agenda.json` y `vacio.csv` | Byte a byte | — | **Respaldado**: solo cambia `importar.py` |
+| Producto decide conservar el contacto anterior | `LEEME.txt`, paso 3 | — | Solo en el caso ficticio | **Respaldado para el ejercicio.** Para un caso real **no consta**. |
+| Una fila = un contacto, sin unidades que convertir | `importar.py:9-19` | Una fila → un estado | — | **Respaldado** |
+
+**Paso repetido:** `python comprobar.py` sobre una copia de `revisado` da **6/6 OK**. `importar.py` da `Fila 2: DUPLICADA`, `Fila 3: CREADA` y `Fila 4: INCOMPLETA`. La agenda resultante es Alicia, Equipo de soporte y Ángela. No se ha repetido nada más, porque ningún otro dato ha cambiado.
+
+**Dato que no aparece:** el **periodo de la agenda**. Ni `agenda.json` ni el enunciado dicen de qué fecha o versión es. Que la fila 2 sea un duplicado y que una segunda pasada no cambie nada solo vale frente a **esta** agenda. Si la agenda real ha cambiado, hay que volver a hacer la comparación.
+
+### 5.2 Criterio sectorial aplicado al resultado
+
+> El contrato decide explícitamente cómo informar cada fila y qué queda sin modificar. No presupone una política de sobrescritura ni elimina registros por ausencia de datos.
+
+| Requisito | Resultado de `revisado` | ¿Cumple? |
+|---|---|---|
+| Informa cada fila explícitamente | Las 3 filas tienen un estado: `DUPLICADA`, `CREADA` e `INCOMPLETA`. `INCOMPLETA` no dice el motivo (falta el correo), aunque la ficha 2 lo espera. | **Parcial** |
+| Decide qué queda sin modificar | Alicia y `soporte@example.test` siguen igual. Solo se añade `ventas@example.test`. | **Sí** |
+| No presupone una política de sobrescritura | Conserva porque Producto lo decidió en el caso ficticio (LEEME.txt, paso 3). En un caso real esa política no consta. | **Sí en el ejercicio; pendiente en un caso real** |
+| No elimina registros por ausencia de datos | La fila 4, sin correo, no toca la agenda. `soporte@example.test`, que no aparece en el lote, se conserva. | **Sí** |
+
+### 5.3 Conclusión limitada
+
+- **Autorizado:** usar el resultado de `revisado` **solo en el caso ficticio**, con la agenda y el lote de esta carpeta. Lo respaldan todos los datos de 5.1 y el paso repetido da 6/6.
+- **Decisiones pendientes:**
+  - el periodo o la versión de la agenda frente a la que se importa;
+  - la política de duplicados en un caso real (Producto);
+  - el motivo en el informe de `INCOMPLETA`.
+- **Condición para detener:**
+  - se importa contra una agenda distinta de la comprobada sin repetir el paso;
+  - el informe de una fila no tiene estado;
+  - cambia un nombre que ya existía;
+  - desaparece un contacto.
