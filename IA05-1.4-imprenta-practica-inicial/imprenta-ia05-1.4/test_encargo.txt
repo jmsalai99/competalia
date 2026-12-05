@@ -1,0 +1,12 @@
+Devuelve solo código Python, sin vallas Markdown.
+Escribe dos pruebas unittest de caracterización para la interfaz
+pública presupuesto.calcular(copias: int, plazo: str | None) -> int.
+El equipo ha observado con el programa antiguo: 100 copias con
+plazo "normal" cuestan 5000 céntimos y 100 copias con plazo None
+cuestan 7000 céntimos. Nombra los dos métodos test_plazo_normal
+y test_plazo_ausente. Usa assertEqual, compara con los valores
+observados, testea el módulo público y no hagas mocks. Los valores
+caracterizan la línea base; no son política aprobada. Usa import
+unittest, from presupuesto import calcular, y una clase
+TestPresupuesto. Mantén menos de 15 líneas para una demostración
+didáctica.

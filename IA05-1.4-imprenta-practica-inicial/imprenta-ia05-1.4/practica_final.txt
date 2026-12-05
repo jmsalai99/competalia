@@ -1,0 +1,6 @@
+1. Descarga el ZIP inicial. Abre su carpeta en la terminal.
+2. Ejecuta los dos casos de app.py y después lote.py.
+3. Pide el mapa con pregunta.txt y verifica tres citas.
+4. Genera la prueba, ejecútala y guarda el mapa en tu rama.
+5. Pide cinco preguntas de incorporación al proyecto.
+   Respóndelas en el mapa con citas o marca la duda pendiente.

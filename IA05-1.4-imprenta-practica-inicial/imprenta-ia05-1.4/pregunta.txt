@@ -1,0 +1,6 @@
+Lee solo app.py, presupuesto.py y lote.py. No edites nada.
+Dame un mapa: entrada, flujo, dependencias, riesgo y pruebas.
+¿Dónde se calcula el recargo? ¿Qué pasa si el plazo falta?
+¿Quién llama al cálculo? Cita archivo:línea y función.
+Una frase breve por línea, texto plano, máximo ocho líneas.
+Si algo queda sin verificar, indícalo.

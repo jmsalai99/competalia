@@ -1,0 +1,8 @@
+Importación de contactos · Escenario ficticio
+
+- Caso válido: el nombre tiene un acento.
+- Caso incompleto: falta un valor obligatorio.
+- Caso repetido: reenvía el lote con un duplicado.
+- Anota qué se informa, qué cambia y qué queda intacto.
+- Si comparas métodos, prepara dos lotes equivalentes.
+- Registra el tiempo por resultado aceptado y las correcciones.
