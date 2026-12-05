@@ -1,0 +1,4 @@
+HECHO: `importar.py` pasa el email de la fila 2 (`PEDIDOS@example.test`) a minúsculas, lo encuentra en agenda (`pedidos@example.test`: "Alicia") y lo marca ACTUALIZADA. Sobrescribe "Alicia" por "Nombre del CSV". La fila 4 sale INCOMPLETA.
+RIESGO: Se pierde "Alicia" sin aviso. Además, el script no guarda el JSON.
+DECISIÓN PENDIENTE: Producto debe confirmar si el CSV sustituye al nombre de la agenda o si éste tiene prioridad. Tampoco está definido si "Sin correo" se rechaza.
+PRUEBA: Ejecutar `importar.py lote.csv agenda.json` y comprobar que la fila 2 da ACTUALIZADA.

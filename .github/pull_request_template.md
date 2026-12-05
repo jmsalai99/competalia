@@ -14,6 +14,11 @@
 - [ ] Los documentos nuevos están enlazados desde el `README.md` de su proyecto.
 - [ ] Si hay una carpeta de proyecto nueva, tiene su propio `README.md` y aparece en el índice de la raíz (`README.md`).
 
+## Seguridad y datos
+
+- [ ] No hay secretos, claves de API, tokens ni contraseñas en el código, los logs, la documentación ni el historial de commits.
+- [ ] Los ejemplos usan datos ficticios (correos `@example.invalid`). No hay nombres, correos, teléfonos ni rutas personales reales.
+
 ## Pendiente
 
 <!-- Decisiones abiertas y quién debe tomarlas. -->

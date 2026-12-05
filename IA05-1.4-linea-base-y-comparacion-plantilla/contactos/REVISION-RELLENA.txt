@@ -1,0 +1,6 @@
+REVISION DE LA SALIDA
+  Duplicado   -> se informa y se conserva Alicia.
+  Alta normal -> se guarda Ángela con tilde.
+  Incompleta  -> se informa y no se modifica la agenda.
+  Repetición  -> una segunda pasada no cambia lo ya guardado.
+  CSV vacío   -> la agenda queda igual.

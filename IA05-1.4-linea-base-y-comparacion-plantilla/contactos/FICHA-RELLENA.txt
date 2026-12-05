@@ -1,0 +1,7 @@
+OBJETIVO: Importar contactos válidos y avisar por fila.
+FUENTES ADMITIDAS: lote.csv, agenda.json y enunciado.
+HECHO: El correo de Alicia ya existe en agenda.json.
+INFERENCIA: El correo identifica un duplicado en este ejercicio.
+DECISIÓN PENDIENTE: ¿Conservar o sobrescribir?
+DECISIÓN DEL EJEMPLO: Conservar, tras validarlo con producto.
+DATO SIN FUENTE: El CSV no indica qué política se aprobó.

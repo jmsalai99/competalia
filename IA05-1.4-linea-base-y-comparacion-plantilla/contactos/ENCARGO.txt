@@ -1,0 +1,8 @@
+Lee lote.csv, agenda.json y vacio.csv de esta carpeta. No edites nada.
+Define los campos de entrada y un resultado por fila. Separa hechos observados,
+inferencias y decisiones pendientes. Cita el archivo y la fila o clave para las
+afirmaciones que afecten al resultado. Identifica quién debe decidir qué hacer
+con los duplicados. Incluye una comprobación para una fila sin correo, una alta
+con tilde, un archivo vacío y una segunda importación del mismo archivo.
+Si una regla no se puede deducir de la evidencia, plantea la pregunta antes de
+proponer código.

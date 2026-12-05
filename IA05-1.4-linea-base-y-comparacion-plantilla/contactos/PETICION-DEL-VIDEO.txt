@@ -1,0 +1,1 @@
+Lee lote.csv, agenda.json e importar.py. No edites nada. Responde en español en 4 líneas y máximo 85 palabras: HECHO, RIESGO, DECISIÓN PENDIENTE y PRUEBA. Cita fila 2 y la clave de agenda. Tienes que distinguir qué hace el código de la política que debe confirmar producto.

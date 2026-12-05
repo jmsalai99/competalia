@@ -1,0 +1,23 @@
+# Laboratorio de IA05 1.1
+
+Define cómo debe funcionar un importador de contactos antes de pedir código.
+Usa los datos ficticios del ZIP. Empieza por «PLANTILLAS.md» y formula tu decisión
+antes de consultar los ejemplos rellenados.
+
+1. Abre «inicial/lote.csv» y «inicial/agenda.json». Escribe qué debería conservarse
+   y qué debería indicar el informe por fila. Deja pendiente quién autoriza la
+   política de duplicados.
+2. Desde la carpeta «inicial», ejecuta `python comprobar.py`. Verás cuatro fallos.
+   Pega «ENCARGO.txt» en el agente dentro de esa carpeta. Revisa las fuentes de
+   su propuesta antes de pedirle cambios.
+3. En este ejercicio producto decide conservar el contacto anterior. Abre
+   «revisado» como una segunda carpeta y ejecuta `python comprobar.py`. Deben
+   pasar seis controles. Los programas funcionan con la biblioteca estándar.
+4. Si quieres ver los resultados por fila, usa una copia nueva de cada carpeta
+   y ejecuta `python importar.py lote.csv agenda.json`. El comando modifica el
+   archivo de agenda del ejemplo. Conserva una copia limpia para comparar.
+5. Contrasta las seis salidas con la ficha. Para adaptarlo al trabajo, añade una
+   fila ficticia donde falte el nombre y define qué debería pasar antes de
+   cambiar el importador.
+
+La toma incluye PETICION-DEL-VIDEO.txt y RESPUESTA-DEL-VIDEO.txt. Contrasta esta respuesta con la salida real antes de adoptar una regla.
