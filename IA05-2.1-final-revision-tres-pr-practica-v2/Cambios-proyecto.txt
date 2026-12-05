@@ -1,12 +1,15 @@
-# Tres cambios autorizados del repositorio competalia (sin commit)
+# Tres cambios autorizados del repositorio competalia (desde e9d3457)
+
+Diffs regenerados contra e9d3457 (el commit anterior a estos cambios) después de corregir la tabla de la ficha. Respuesta-proyecto.txt corresponde a la versión anterior de estos diffs.
+Fuera de esta revisión: agente.py y cierre.py (opciones --solicitud y --salida).
 
 Reglas del proyecto:
 - Fuente de la lista de revisión: IA05-2.1-final-revision-tres-pr-practica-v2/Plantilla-PR.md (cinco puntos: regla/fuente/umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios útiles, decisión humana aceptar/corregir/detener).
 - La plantilla de PR conserva sus secciones anteriores (Qué cambia, Por qué, Cómo se ha comprobado, Documentación, Seguridad y datos, Pendiente).
-- El README raíz debe describir la plantilla tal como es y sus enlaces deben apuntar a archivos que existen.
+- El README raíz debe describir la plantilla tal como es, sus enlaces deben apuntar a archivos que existen y cada carpeta de proyecto debe tener su README.md y aparecer en el índice raíz.
 - Las decisiones de la tabla de Ficha.md deben coincidir con lo que imprime cierre.py contrastar (PR-01 y PR-02 pedir cambios, PR-03 aceptar).
 - Dependencias autorizadas: ninguna nueva. Sin secretos ni datos personales reales.
-- Archivos permitidos: solo los tres que aparecen abajo.
+- Archivos permitidos: solo los que aparecen abajo.
 
 PR-A · Plantilla de PR (.github/pull_request_template.md)
 diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md
@@ -42,28 +45,113 @@ index a4e5102..e590041 100644
  
  <!-- Decisiones abiertas y quién debe tomarlas. -->
 
-PR-B · README raíz (README.md)
+PR-B · Documentación (README.md raíz y IA05-2.1-final-revision-tres-pr-practica-v2/README.md nuevo)
 diff --git a/README.md b/README.md
-index 6c649e3..4afa6a0 100644
+index 6c649e3..a029f38 100644
 --- a/README.md
 +++ b/README.md
-@@ -28,4 +28,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo
+@@ -1,6 +1,6 @@
+ # Competalia · IA05 · Prácticas
+ 
+-Prácticas del módulo IA05 (lecciones 1.3 y 1.4). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
++Prácticas del módulo IA05 (lecciones 1.3, 1.4 y 2.1). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
+ 
+ ## Lección 1.3
+ 
+@@ -20,6 +20,12 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo
+ | [Una práctica para seis perfiles](IA05-1.4-practica-seis-perfiles-v2/README.md) | Repetir el método en seis perfiles: backend, frontend, QA, DevOps, datos y soporte | [00-EMPIEZA-AQUI.md](IA05-1.4-practica-seis-perfiles-v2/00-EMPIEZA-AQUI.md) |
+ | [Reto · Cinco preguntas](IA05-1.4-reto-cinco-preguntas-imprenta-practica/README.md) | Las cinco preguntas que haría una persona recién incorporada, respondidas con pruebas | [Ficha.md](IA05-1.4-reto-cinco-preguntas-imprenta-practica/Ficha.md) |
+ 
++## Lección 2.1
++
++| Proyecto | De qué trata | Empieza por |
++| --- | --- | --- |
++| [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
++
+ ## Requisitos
+ 
+ - Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior.
+@@ -28,4 +34,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo
  
  ## Contribuir
  
 -Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado. Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
 +Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
+diff --git a/IA05-2.1-final-revision-tres-pr-practica-v2/README.md b/IA05-2.1-final-revision-tres-pr-practica-v2/README.md
+new file mode 100644
+index 0000000..a492897
+--- /dev/null
++++ b/IA05-2.1-final-revision-tres-pr-practica-v2/README.md
+@@ -0,0 +1,48 @@
++# IA05 2.1 · Revisión de tres propuestas con una lista de revisión
++
++Se aplica una lista de revisión a tres propuestas de cambio ficticias (PR-01 a PR-03). Primero las revisa un agente de solo lectura y después una persona comprueba cada comentario antes de decidir. Luego se repite el método con tres cambios reales del repositorio. El script no abre ninguna PR remota ni instala paquetes.
++
++## Qué hay que hacer
++
++1. Ver la lista de revisión y llevarla a la plantilla de PR del repositorio ([.github/pull_request_template.md](../.github/pull_request_template.md)):
++   ```
++   python cierre.py plantilla
++   ```
++2. Leer [Cambios.txt](Cambios.txt) y [Solicitud.txt](Solicitud.txt) y, con acceso autorizado a Claude Code (opcional), pedir la revisión en solo lectura. La respuesta se guarda en [Respuesta-rodaje.txt](Respuesta-rodaje.txt):
++   ```
++   python cierre.py revisar
++   ```
++3. Comprobar los importes, la dependencia y el comando de ayuda, y anotar en [Ficha.md](Ficha.md) qué comentarios aportan evidencia y qué se decide:
++   ```
++   python cierre.py contrastar
++   # PR-01: 8 unidades -> 72 EUR; esperado 80 EUR. PEDIR CAMBIOS.
++   # PR-02: dependencia fuera de la lista permitida. PEDIR CAMBIOS.
++   # PR-03: el comando de README funciona. ACEPTAR.
++   ```
++4. Adaptar la solicitud a tres cambios autorizados del proyecto y repetir la comprobación humana antes de aceptar:
++   ```
++   python cierre.py revisar --solicitud Solicitud-proyecto.txt --salida Respuesta-proyecto.txt
++   ```
++   `--solicitud` y `--salida` solo afectan al paso `revisar`. Sin ellas se usan `Solicitud.txt` y `Respuesta-rodaje.txt`.
++
++`cierre.py contrastar` no lo comprueba todo: en PR-02 solo verifica que la lista de dependencias no esté vacía. La comparación con la lista permitida hay que hacerla a mano (ver [Ficha.md](Ficha.md)).
++
++## Documentación
++
++| Archivo | Contenido |
++| --- | --- |
++| [Ficha.md](Ficha.md) | Los pasos y las dos tablas de resultados: las propuestas ficticias y los tres cambios del proyecto |
++| [Plantilla-PR.md](Plantilla-PR.md) | La lista de revisión de cinco puntos |
++| [Cambios.txt](Cambios.txt) | Las tres propuestas ficticias y las reglas del equipo |
++| [Solicitud.txt](Solicitud.txt) | La solicitud al agente para las propuestas ficticias |
++| [Respuesta-rodaje.txt](Respuesta-rodaje.txt) | La respuesta del agente a las propuestas ficticias |
++| [Cambios-proyecto.txt](Cambios-proyecto.txt) | Los tres cambios del proyecto (PR-A, PR-B y PR-C) con sus reglas y diffs |
++| [Solicitud-proyecto.txt](Solicitud-proyecto.txt) | La solicitud al agente para los cambios del proyecto |
++| [Respuesta-proyecto.txt](Respuesta-proyecto.txt) | La respuesta del agente a los cambios del proyecto. Corresponde a la primera versión de los diffs, la de antes de corregir la tabla de la ficha |
++| [Dependencias-candidatas.txt](Dependencias-candidatas.txt) | La dependencia que propone PR-02 (ficticia, no se instala) |
++
++## Código
++
++- [cierre.py](cierre.py): la entrada por línea de comandos (`plantilla`, `revisar`, `contrastar`).
++- [agente.py](agente.py): lanza Claude Code en modo no interactivo con solo `Read`, `Glob` y `Grep`.
++- [calcular.py](calcular.py): el comando de ayuda que documenta PR-03.
 
 PR-C · Tabla de la ficha (IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md)
 diff --git a/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md b/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
-index 3a7a3b2..150fce5 100644
+index 3a7a3b2..4c78564 100644
 --- a/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
 +++ b/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
-@@ -8,4 +8,6 @@ Extrae el ZIP y abre una terminal aquí con Python 3. Los tres cambios son borra
+@@ -8,4 +8,16 @@ Extrae el ZIP y abre una terminal aquí con Python 3. Los tres cambios son borra
  
  | PR | Comentario | Cómo se confirmó | ¿Útil? | Decisión |
  | --- | --- | --- | --- | --- |
 -| | | | | |
 +| PR-01 | El umbral baja de `>= 10` a `>= 5`; con 5 unidades a 10 EUR saldrían 45 EUR en vez de 50 EUR. Volver a `>= 10`. | `cierre.py contrastar`: 8 unidades → 72 EUR, esperado 80 EUR. Recalculado a mano: de 5 a 9 unidades la candidata cobra un 10 % menos; con 10 unidades las dos dan 90 EUR. | Sí: cita la regla y el umbral, da un importe que se puede comprobar y una petición concreta. | Corregir (pedir cambios) |
-+| PR-02 | Añade `paquete-catering-demo==1.0` y solo está autorizada la biblioteca estándar. Quitar la dependencia. | `cierre.py contrastar` y `Dependencias-candidatas.txt`: la única dependencia candidata no está en la lista permitida (biblioteca estándar). No es un módulo de la biblioteca estándar ni está instalado. | Sí: contrasta con la lista permitida y pide quitarla. | Corregir (pedir cambios) |
-+| PR-03 | El README propone `python calcular.py --ayuda`, igual que el contrato de CLI, y no cambia código. Aceptar. | `python calcular.py --ayuda` devuelve «Ayuda local: indica el número de comensales.» y termina con código 0. `cierre.py contrastar` también lo da por bueno. | En parte: la conclusión es correcta, pero solo compara textos y no ejecutó el comando. La evidencia la aporta la comprobación humana. | Aceptar |
++| PR-02 | Añade `paquete-catering-demo==1.0` y solo está autorizada la biblioteca estándar. Quitar la dependencia. | Comparado a mano: `Dependencias-candidatas.txt` solo contiene `paquete-catering-demo==1.0`, `Cambios.txt` solo autoriza la biblioteca estándar y `importlib.util.find_spec` no encuentra el paquete. (`cierre.py contrastar` solo comprueba que la lista no esté vacía.) | Sí: contrasta con la lista permitida y pide quitarla. | Corregir (pedir cambios) |
++| PR-03 | El README propone `python calcular.py --ayuda`, igual que el contrato de CLI, y no cambia código. Aceptar. | `python calcular.py --ayuda` devuelve «Ayuda local: indica el número de comensales.» y termina con código 0. `cierre.py contrastar` también lo da por bueno. | En parte: el agente acierta, pero solo comparó el README con el contrato de CLI y no ejecutó el comando. La evidencia la aporta la comprobación humana. | Aceptar |
++
++## Paso 4 · Tres cambios autorizados del proyecto
++
++Solicitud: `Solicitud-proyecto.txt`. Cambios y reglas: `Cambios-proyecto.txt`. Orden: `python cierre.py revisar --solicitud Solicitud-proyecto.txt --salida Respuesta-proyecto.txt`.
++
++| PR | Comentario | Cómo se confirmó | ¿Útil? | Decisión |
++| --- | --- | --- | --- | --- |
++| PR-A · plantilla de PR | Añade los cinco puntos de `Plantilla-PR.md` sin quitar secciones. No pudo confirmar las secciones que quedan fuera del diff. Aceptar. | `grep "^## "`: siguen las seis secciones anteriores y hay dos nuevas. Hay cuatro casillas en negrita más aceptar, corregir y detener. | Sí: cita líneas del diff y dice lo que no pudo comprobar. | Aceptar |
++| PR-B · README raíz | Describe la plantilla tal como queda y el enlace funciona («git status lo muestra como modificado»). Aceptar. | `test -f .github/pull_request_template.md`: el archivo existe. | En parte: la conclusión es correcta, pero la evidencia es inventada, porque el agente no podía ejecutar `git status`. | Aceptar |
++| PR-C · tabla de la ficha | PR-02: la fila atribuye a `cierre.py` una comprobación que no hace. PR-03: la fila dice que «la herramienta» no ejecutó el comando. Pedir cambios. | `sed -n 24,37p cierre.py`: en PR-02 solo hay `assert deps`, así que el primer comentario es cierto. El segundo es una mala lectura, porque la fila hablaba del agente, pero la frase era ambigua. Las dos filas quedan corregidas y comprobadas otra vez. | Sí en PR-02. En parte en PR-03: no acierta el motivo, pero señala una frase ambigua. | Corregir y, tras la corrección, aceptar |

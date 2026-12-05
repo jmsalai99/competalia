@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3 y 1.4). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4 y 2.1). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -19,6 +19,12 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 | [Imprenta IA05 1.4](imprenta-ia05-1.4/README.md) | La práctica principal: mapa del proyecto, pruebas de caracterización y el importador de contactos | [MAPA_PROYECTO.md](imprenta-ia05-1.4/MAPA_PROYECTO.md) |
 | [Una práctica para seis perfiles](IA05-1.4-practica-seis-perfiles-v2/README.md) | Repetir el método en seis perfiles: backend, frontend, QA, DevOps, datos y soporte | [00-EMPIEZA-AQUI.md](IA05-1.4-practica-seis-perfiles-v2/00-EMPIEZA-AQUI.md) |
 | [Reto · Cinco preguntas](IA05-1.4-reto-cinco-preguntas-imprenta-practica/README.md) | Las cinco preguntas que haría una persona recién incorporada, respondidas con pruebas | [Ficha.md](IA05-1.4-reto-cinco-preguntas-imprenta-practica/Ficha.md) |
+
+## Lección 2.1
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
 
 ## Requisitos
 
