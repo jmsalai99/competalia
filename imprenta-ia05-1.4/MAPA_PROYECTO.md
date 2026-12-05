@@ -2,6 +2,16 @@
 
 Análisis de lectura del programa de presupuestos de la imprenta. No se ha modificado ningún archivo del programa.
 
+## Resumen
+
+- Entrada: `app.py:7-9`. Si se omite `--plazo`, llega `None`.
+- Cálculo: `presupuesto.py:2-5`. El plazo ausente usa «urgente».
+- Dependencia: `lote.py:1,5`. El lote llama al mismo cálculo.
+- Evidencia: 100 copias → 50 EUR normal / 70 EUR sin plazo.
+- Riesgo: cambiar el valor por defecto afecta a ambas entradas.
+- Pruebas: `python -m unittest -v` (normal y plazo ausente).
+- Pendiente: negocio decide si corresponde el recargo de 20 EUR.
+
 ## Flujo
 
 1. **Entrada.** `app.py:5-8` lee `copias` (entero, obligatorio) y `--plazo` (opcional, `normal` o `urgente`). Sin `--plazo`, el valor es `None`. `lote.py:3` usa un diccionario fijo de pedidos: `A-01` con `(100, "normal")` y `A-02` con `(100, None)`.
@@ -53,19 +63,24 @@ El plazo llega a `calcular` por dos vías, y solo la primera lo valida.
 
 Los valores de esta tabla se obtuvieron llamando a `calcular` directamente.
 
-## Referencias revisadas
+## Referencias verificadas
 
-| Archivo:línea | Qué contiene |
-|---|---|
-| `app.py:3` | `from presupuesto import calcular` |
-| `app.py:7` | Opción `--plazo`, opcional, `choices=("normal", "urgente")`, sin `default` |
-| `app.py:8` | `args = parser.parse_args()` |
-| `app.py:9` | Llamada a `calcular(args.copias, args.plazo)` |
-| `presupuesto.py:2` | `plazo = plazo or "urgente"` |
-| `presupuesto.py:4` | `if plazo == "urgente":` (comparación exacta, distingue mayúsculas) |
-| `presupuesto.py:5` | `return base + 2000` (recargo) |
-| `lote.py:1` | `from presupuesto import calcular` |
-| `lote.py:5` | Llamada a `calcular(copias, plazo)` dentro del bucle |
+Comprobadas línea a línea contra el código del commit `e4b0a98`, el último que modifica `app.py`, `presupuesto.py` y `lote.py`. Si alguno de esos archivos cambia, hay que volver a comprobarlas.
+
+| Archivo:línea | Código en esa línea | Cómo se verificó |
+|---|---|---|
+| `app.py:3` | `from presupuesto import calcular` | Lectura |
+| `app.py:7` | `parser.add_argument("--plazo", choices=("normal", "urgente"))` | Lectura y ejecución (`--plazo express` da error) |
+| `app.py:8` | `args = parser.parse_args()` | Lectura |
+| `app.py:9` | `total = calcular(args.copias, args.plazo)` | Lectura y ejecución (50.00 / 70.00 EUR) |
+| `app.py:10` | `print(f"Presupuesto: {total / 100:.2f} EUR")` | Lectura y ejecución |
+| `presupuesto.py:2` | `plazo = plazo or "urgente"` | Lectura, ejecución y prueba `test_plazo_ausente_cobra_recargo_urgente` |
+| `presupuesto.py:3` | `base = copias * 50` | Lectura, ejecución y prueba `test_plazo_normal_sin_recargo` |
+| `presupuesto.py:4` | `if plazo == "urgente":` | Lectura y ejecución (`"Urgente"` da 5000) |
+| `presupuesto.py:5` | `return base + 2000` | Lectura y ejecución (7000 céntimos) |
+| `lote.py:1` | `from presupuesto import calcular` | Lectura |
+| `lote.py:3` | `pedidos = {"A-01": (100, "normal"), "A-02": (100, None)}` | Lectura y ejecución |
+| `lote.py:5` | `total = calcular(copias, plazo)` | Lectura y ejecución (A-01 50.00, A-02 70.00 EUR) |
 
 Solo se leyeron estos tres archivos del programa.
 
