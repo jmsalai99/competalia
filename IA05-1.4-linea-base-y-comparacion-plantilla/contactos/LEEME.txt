@@ -14,8 +14,9 @@ antes de consultar los ejemplos rellenados.
    «revisado» como una segunda carpeta y ejecuta `python comprobar.py`. Deben
    pasar seis controles. Los programas funcionan con la biblioteca estándar.
 4. Si quieres ver los resultados por fila, usa una copia nueva de cada carpeta
-   y ejecuta `python importar.py lote.csv agenda.json`. El comando modifica el
-   archivo de agenda del ejemplo. Conserva una copia limpia para comparar.
+   y ejecuta `python importar.py lote.csv agenda.json`. El comando muestra el
+   informe por fila y la agenda resultante, pero no guarda «agenda.json»: el
+   archivo queda igual. Para probar una segunda pasada usa `comprobar.py`.
 5. Contrasta las seis salidas con la ficha. Para adaptarlo al trabajo, añade una
    fila ficticia donde falte el nombre y define qué debería pasar antes de
    cambiar el importador.
