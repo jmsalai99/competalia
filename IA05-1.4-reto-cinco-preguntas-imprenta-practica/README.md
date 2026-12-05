@@ -4,6 +4,25 @@ Calcula el presupuesto de un encargo de impresión a partir del número de copia
 
 Necesitas Python 3.10 o posterior. Solo usa la biblioteca estándar.
 
+## Qué hay que hacer
+
+Esta práctica (IA05 1.4) consiste en formular las cinco preguntas que haría una persona recién incorporada a la imprenta y responderlas con pruebas:
+
+```
+python reto.py mapa        # qué archivos cubren la ejecución, el cálculo y el lote
+python reto.py revisar     # Claude Code formula las cinco preguntas (solo lectura)
+python reto.py comprobar   # ejecuta los tres comandos y muestra 50 y 70 EUR
+```
+
+## Documentación
+
+| Archivo | Contenido |
+| --- | --- |
+| [Ficha.md](Ficha.md) | Los pasos de la práctica y la tabla con las cinco respuestas, sus pruebas y el pendiente |
+| [Cinco-preguntas.md](Cinco-preguntas.md) | Las cinco preguntas con sus respuestas, según el enunciado |
+| [Solicitud.txt](Solicitud.txt) | El encargo que `reto.py revisar` envía a Claude Code |
+| Este README | Cómo funciona el programa, dónde se aplica el recargo, el pendiente de negocio y el registro de la comprobación |
+
 ## Cómo se ejecuta
 
 ```
