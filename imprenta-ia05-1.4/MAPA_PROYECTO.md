@@ -74,8 +74,8 @@ Comprobadas línea a línea contra el código del commit `e4b0a98`, el último q
 | `app.py:8` | `args = parser.parse_args()` | Lectura |
 | `app.py:9` | `total = calcular(args.copias, args.plazo)` | Lectura y ejecución (50.00 / 70.00 EUR) |
 | `app.py:10` | `print(f"Presupuesto: {total / 100:.2f} EUR")` | Lectura y ejecución |
-| `presupuesto.py:2` | `plazo = plazo or "urgente"` | Lectura, ejecución y prueba `test_plazo_ausente_cobra_recargo_urgente` |
-| `presupuesto.py:3` | `base = copias * 50` | Lectura, ejecución y prueba `test_plazo_normal_sin_recargo` |
+| `presupuesto.py:2` | `plazo = plazo or "urgente"` | Lectura, ejecución y prueba `test_plazo_ausente` |
+| `presupuesto.py:3` | `base = copias * 50` | Lectura, ejecución y prueba `test_plazo_normal` |
 | `presupuesto.py:4` | `if plazo == "urgente":` | Lectura y ejecución (`"Urgente"` da 5000) |
 | `presupuesto.py:5` | `return base + 2000` | Lectura y ejecución (7000 céntimos) |
 | `lote.py:1` | `from presupuesto import calcular` | Lectura |
@@ -88,7 +88,7 @@ Solo se leyeron estos tres archivos del programa.
 
 - **Principal: plazo ausente = urgente.** Si falta el plazo, se cobra el recargo de 20 EUR sin avisar. Afecta a la línea de comandos (`python app.py 100`) y al pedido `A-02` del lote.
 - **Secundario: `calcular` no valida el plazo.** Solo `argparse` (`app.py:7`) filtra los valores. Desde `lote.py` o cualquier otro llamador, un valor mal escrito (`"Urgente"`, `"express"`) se cobra como normal sin avisar.
-- **Secundario: no se validan las copias.** Se aceptan cero y números negativos. Según el código, `calcular(-10, "urgente")` daría 1500 céntimos; no se ha ejecutado.
+- **Secundario: no se validan las copias.** Se aceptan cero y números negativos: `python app.py -10 --plazo urgente` da 15.00 EUR.
 - **Entorno:** la anotación `str | None` necesita Python 3.10 o superior. La ejecución funcionó, así que la versión instalada lo cumple.
 
 ## Evidencia
@@ -108,8 +108,8 @@ A-02: 70.00 EUR
 Pruebas de caracterización en `test_presupuesto.py` (`unittest`), con `python -m unittest -v`:
 
 ```
-test_plazo_ausente_cobra_recargo_urgente ... ok
-test_plazo_normal_sin_recargo ... ok
+test_plazo_ausente (test_presupuesto.TestPresupuesto.test_plazo_ausente) ... ok
+test_plazo_normal (test_presupuesto.TestPresupuesto.test_plazo_normal) ... ok
 Ran 2 tests
 OK
 ```
@@ -120,7 +120,41 @@ Las pruebas fijan la conducta **actual**, no la deseada.
 
 ¿Un pedido sin plazo debe cobrarse como urgente?
 
-- **Si es intencionado:** documentarlo en la ayuda de `--plazo` y mantener la prueba `test_plazo_ausente_cobra_recargo_urgente`.
+- **Si es intencionado:** documentarlo en la ayuda de `--plazo` y mantener la prueba `test_plazo_ausente`.
 - **Si es un error:** cambiar `presupuesto.py:2` (por ejemplo, usar `"normal"` por defecto o exigir el plazo) y actualizar esa prueba en el mismo cambio.
 
 La decisión corresponde al responsable del negocio, no al análisis técnico. Hasta que se tome, el programa no se modifica.
+
+## Preguntas de incorporación
+
+Cinco preguntas para quien se incorpore al proyecto. Cada una se responde con citas al código o se marca como **duda pendiente**.
+
+### 1. ¿Cómo ejecuto el programa y qué necesito?
+
+Python 3.10 o superior y solo la biblioteca estándar (`README.md:9-11`). La entrada es `app.py`: `copias` es obligatorio (`app.py:6`) y `--plazo` es opcional (`app.py:7`). Ejemplo: `python app.py 100 --plazo normal`. Para el lote fijo: `python lote.py`.
+
+### 2. ¿Dónde se calcula el precio y en qué unidad?
+
+En `presupuesto.calcular` (`presupuesto.py:1-6`), que devuelve **céntimos**: 50 por copia (`presupuesto.py:3`) más 2000 de recargo urgente (`presupuesto.py:5`). La conversión a euros solo se hace al imprimir (`app.py:10`, `lote.py:6`).
+
+**Duda pendiente:** de dónde salen las tarifas de 50 céntimos por copia y 20 EUR de recargo, y si siguen vigentes. Están fijas en el código y no hay ninguna referencia a su origen.
+
+### 3. ¿Qué pasa si el pedido no indica plazo?
+
+Llega `None` (`app.py:7`, sin `default`; `lote.py:3`, pedido `A-02`) y `presupuesto.py:2` lo convierte en `"urgente"`. Se cobran 7000 céntimos por 100 copias en lugar de 5000. Lo fija la prueba `test_plazo_ausente` (`test_presupuesto.py:10-11`).
+
+**Duda pendiente:** si esta conducta es la política deseada. Ver «Decisión pendiente».
+
+### 4. ¿Quién usa `calcular` y qué se rompe si la cambio?
+
+La llaman `app.py:9` y `lote.py:5`, así que un cambio afecta a las dos entradas. Antes y después de tocarla hay que ejecutar `python -m unittest -v`, que cubre el plazo normal (`test_plazo_normal`, `test_presupuesto.py:7-8`) y el plazo ausente (`test_plazo_ausente`, `test_presupuesto.py:10-11`). Las pruebas no cubren el plazo `"urgente"` explícito ni las copias.
+
+### 5. ¿Se validan los datos de entrada?
+
+Solo en la línea de comandos y solo el tipo:
+
+- `copias` debe ser entero (`app.py:6`): `python app.py 2.5` da error. Pero se aceptan `0` (0.00 EUR) y negativos (`python app.py -10 --plazo urgente` da 15.00 EUR).
+- `--plazo` solo admite `normal` o `urgente` (`app.py:7`).
+- `calcular` no valida nada: desde `lote.py`, `"Urgente"` o `"express"` se cobran como normal (`presupuesto.py:4`).
+
+**Duda pendiente:** si hay que rechazar las copias a cero o negativas, y si `calcular` debe rechazar plazos desconocidos en lugar de cobrarlos como normales.
