@@ -25,6 +25,7 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 | Proyecto | De qué trata | Empieza por |
 | --- | --- | --- |
 | [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
+| [El punto crítico de tu sector](IA05-2.1-sector-revisar-catering-practica/README.md) | Un pedido de catering sin comensales se guardaba como 0 en lugar de conservar 12: reproducir el fallo con la entrada vacía, llevarlo a la lista de revisión citando la fuente y corregir el borrador | [Ficha.md](IA05-2.1-sector-revisar-catering-practica/Ficha.md) |
 
 ## Requisitos
 
@@ -34,4 +35,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 
 ## Contribuir
 
-Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
+Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, campos vacíos frente a cero, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.

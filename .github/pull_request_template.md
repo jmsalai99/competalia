@@ -24,6 +24,7 @@
 <!-- Para quien revisa. Cada punto debe poder comprobarse, no solo opinarse. -->
 
 - [ ] **Regla, fuente y umbral:** la PR cita la regla que aplica, dónde está escrita y el valor límite (por ejemplo, «descuento desde 10 unidades inclusive, según la política del equipo»).
+- [ ] **Campos vacíos frente a cero:** si una modificación llega con un campo vacío, el cambio aplica lo que dice la fuente y no lo convierte en 0 sin avisar. Se prueban el valor habitual y el vacío (por ejemplo, «sin comensales se conserva el pedido: P-018 sigue con 12», según F1, línea 2, de la regla ficticia de catering v1; reproducción: `python sector.py comparar` en `IA05-2.1-sector-revisar-catering-practica`). Si el 0 tiene un significado válido en el negocio, la PR lo escribe de forma expresa, cita dónde está definido y prueba los dos casos por separado: vacío y 0.
 - [ ] **Archivos y dependencias permitidos:** solo cambian los archivos previstos y no entra ninguna dependencia que no esté autorizada.
 - [ ] **Pruebas reproducibles:** los comandos de «Cómo se ha comprobado» se pueden volver a ejecutar y dan el mismo resultado.
 - [ ] **Comentarios útiles:** cada comentario de revisión (humano o de IA) aporta evidencia, el efecto que tiene y una petición concreta. Los que no la aportan no cuentan para decidir.
