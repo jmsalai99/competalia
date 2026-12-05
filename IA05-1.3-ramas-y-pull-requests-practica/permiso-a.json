@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Read(/calculadora_pedidos.py)", "Edit(/calculadora_pedidos.py)"],
+    "ask": ["Edit(/REVISION.md)"],
+    "deny": ["Bash", "PowerShell", "Write", "Read(//**/.env*)"]
+  }
+}
