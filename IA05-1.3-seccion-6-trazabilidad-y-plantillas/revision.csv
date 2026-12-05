@@ -1,0 +1,4 @@
+﻿fila_origen,id,cantidad_original,unidad_original,unidades,regla,estado,motivo
+3,P-102,,unidades,,,REVISIÓN,Falta la cantidad
+4,P-101,9,unidades,,,REVISIÓN,Identificador repetido
+5,P-103,3,kg,,,REVISIÓN,Unidad fuera del diccionario
