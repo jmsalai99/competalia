@@ -18,19 +18,21 @@ el mapa con referencias y contrasta sus afirmaciones con la ejecución.
 | Método | Minutos hasta aceptar el resultado | Correcciones necesarias | Evidencia |
 |---|---|---|---|
 | Manual | ≈1 (15:34:27–15:34:28, más la lectura de los tres archivos) | 0 | Salidas de los tres comandos (arriba) y lectura de `presupuesto.py:2-6`. Para repetirlo: desde la carpeta extraída, `python app.py 100 --plazo normal`, `python app.py 100`, `python lote.py`, y comparar con 50.00 / 70.00 / A-01 50.00 y A-02 70.00 |
-| Asistido | ≈1 (unos 20 s del agente y 1 min de contraste, hasta las 15:35:00) | 0 | Agente de solo lectura con `ENCARGO-SECTOR.txt`. Las 14 citas coinciden con el código (`app.py:6,7,9,10`, `lote.py:3,5,6`, `presupuesto.py:1-6`). Sus deducciones se confirmaron ejecutando: sin `--plazo` llega `None` y da 70.00, `--plazo urgente` da 70.00 y `--plazo normal` da 50.00. Única deducción sin comprobar: que `str \| None` falle en Python < 3.10, porque solo hay 3.15 instalado |
+| Asistido | ≈1 (unos 20 s del agente y 1 min de contraste, hasta las 15:35:00) | 0 | Agente de solo lectura con `ENCARGO-SECTOR.txt`. Sus 12 referencias distintas coinciden con el código (`app.py:6,7,9,10`, `lote.py:3,5,6` y `presupuesto.py:1,2,3,4-5,6`). Sus deducciones se confirmaron ejecutando: sin `--plazo` llega `None` y da 70.00, `--plazo urgente` da 70.00 y `--plazo normal` da 50.00. Única deducción sin comprobar: que `str \| None` falle en Python < 3.10, porque solo hay 3.15 instalado |
 
 Nota: los tiempos son los de esta sesión, en la que Claude hizo las dos pasadas. No son tus tiempos a mano. Si quieres compararlos con los tuyos, cronométrate repitiendo los pasos manuales.
 
 ## Variante por perfil
 
-| Perfil | Conducta que se puede comprobar |
-|---|---|
-| Backend | Una solicitud con un campo opcional ausente |
-| Frontend | Un formulario vacío o en estado de error |
-| QA y testing | Una entrada justo en el límite de una regla |
-| DevOps e infraestructura | Una configuración opcional ausente en un entorno local |
-| Ingeniería de datos | Una fila con un dato obligatorio ausente |
-| Soporte de segundo nivel | Un caso del usuario que se pueda reproducir con datos ficticios |
+| Perfil | Conducta que se puede comprobar | Resultado observado (05/12/2026, copias de prueba, datos ficticios) | Minutos (manual / asistido) | Correcciones |
+|---|---|---|---|---|
+| [Backend](PERFILES/01-backend.md) | Una solicitud con un campo opcional ausente | Un lote sin la columna `telefono` se acepta en silencio y se guarda con el teléfono vacío (`importar.py:52`) | <1 / ≈1 | 0 |
+| [Frontend](PERFILES/02-frontend.md) | Un formulario vacío o en estado de error | Con el email vacío el formulario no se envía («Completa este campo») y conserva el resto. Un nombre de solo espacios sí se envía, aunque el importador lo rechaza | ≈1 / ≈1 | 1 (ruta de la captura, sin efecto en el resultado) |
+| [QA y testing](PERFILES/03-qa.md) | Una entrada justo en el límite de una regla | 4 pruebas de caracterización (2 de la imprenta y 2 del importador) pasan: `OK` | <1 / ≈1 | 0 |
+| [DevOps e infraestructura](PERFILES/04-devops.md) | Una configuración opcional ausente en un entorno local | Sin `--base` y desde otra carpeta: arranca, `Base: 0 -> 1`, y crea un `contactos.csv` nuevo sin tocar la base real (`importar.py:82`) | <1 / ≈1 | 0 |
+| [Ingeniería de datos](PERFILES/05-datos.md) | Una fila con un dato obligatorio ausente | La fila sin email se rechaza y el resto del lote entra (`Base: 2 -> 3`). No hay revisión. Con líneas en blanco, el número de fila no coincide con la línea | ≈1 / ≈1 | 0 |
+| [Soporte de segundo nivel](PERFILES/06-soporte.md) | Un caso del usuario que se pueda reproducir con datos ficticios | Se reproduce `DUPLICADO` con `JOSE.NUNEZ@…`: la base ya tiene la versión en minúsculas y el mensaje no dice cuál es | <1 / ≈1 | 0 |
+
+Los tiempos son los de Claude en esta sesión: desde la primera ejecución hasta aceptar el resultado, sin contar la redacción de comandos y pruebas. En la parte asistida, un mismo agente de solo lectura respondió a los perfiles 01, 02, 03, 04 y 06 en unos 37 s, y otro al 05 en unos 21 s. Se contrastaron todas sus citas archivo:línea y ninguna afirmación resultó falsa. Las copias, los lotes y las pruebas están en [copias-de-prueba/](copias-de-prueba/LEEME.md).
 
 Consulta a quien tenga responsabilidad sobre la regla antes de modificarla.
