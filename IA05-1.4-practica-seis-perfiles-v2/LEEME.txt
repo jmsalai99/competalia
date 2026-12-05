@@ -1,0 +1,1 @@
+Abre PLANTILLA.md. Desde la carpeta extraída ejecuta python app.py 100 --plazo normal, python app.py 100 y python lote.py. Usa ENCARGO-SECTOR.txt con un agente autorizado y compara lo observado.

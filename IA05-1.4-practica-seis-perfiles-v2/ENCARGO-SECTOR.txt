@@ -1,0 +1,4 @@
+Caso ficticio. Lee app.py, presupuesto.py y lote.py. Haz un mapa breve con
+las funciones o archivos que reciben el plazo y calculan el precio. Indica
+qué pasa en cien copias si el plazo falta y qué afirmación debería comprobar
+yo en la terminal. Distingue lo que lees de lo que deduces. No edites nada.
