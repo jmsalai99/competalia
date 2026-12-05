@@ -1,0 +1,69 @@
+# Tres cambios autorizados del repositorio competalia (sin commit)
+
+Reglas del proyecto:
+- Fuente de la lista de revisión: IA05-2.1-final-revision-tres-pr-practica-v2/Plantilla-PR.md (cinco puntos: regla/fuente/umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios útiles, decisión humana aceptar/corregir/detener).
+- La plantilla de PR conserva sus secciones anteriores (Qué cambia, Por qué, Cómo se ha comprobado, Documentación, Seguridad y datos, Pendiente).
+- El README raíz debe describir la plantilla tal como es y sus enlaces deben apuntar a archivos que existen.
+- Las decisiones de la tabla de Ficha.md deben coincidir con lo que imprime cierre.py contrastar (PR-01 y PR-02 pedir cambios, PR-03 aceptar).
+- Dependencias autorizadas: ninguna nueva. Sin secretos ni datos personales reales.
+- Archivos permitidos: solo los tres que aparecen abajo.
+
+PR-A · Plantilla de PR (.github/pull_request_template.md)
+diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md
+index a4e5102..e590041 100644
+--- a/.github/pull_request_template.md
++++ b/.github/pull_request_template.md
+@@ -19,6 +19,27 @@
+ - [ ] No hay secretos, claves de API, tokens ni contraseñas en el código, los logs, la documentación ni el historial de commits.
+ - [ ] Los ejemplos usan datos ficticios (correos `@example.invalid`). No hay nombres, correos, teléfonos ni rutas personales reales.
+ 
++## Lista de revisión
++
++<!-- Para quien revisa. Cada punto debe poder comprobarse, no solo opinarse. -->
++
++- [ ] **Regla, fuente y umbral:** la PR cita la regla que aplica, dónde está escrita y el valor límite (por ejemplo, «descuento desde 10 unidades inclusive, según la política del equipo»).
++- [ ] **Archivos y dependencias permitidos:** solo cambian los archivos previstos y no entra ninguna dependencia que no esté autorizada.
++- [ ] **Pruebas reproducibles:** los comandos de «Cómo se ha comprobado» se pueden volver a ejecutar y dan el mismo resultado.
++- [ ] **Comentarios útiles:** cada comentario de revisión (humano o de IA) aporta evidencia, el efecto que tiene y una petición concreta. Los que no la aportan no cuentan para decidir.
++
++| Comentario | Cómo se confirmó | ¿Útil? |
++| --- | --- | --- |
++| | | |
++
++## Decisión humana
++
++<!-- La toma una persona después de comprobar la evidencia, no el agente de revisión. -->
++
++- [ ] Aceptar
++- [ ] Corregir (pedir cambios)
++- [ ] Detener
++
+ ## Pendiente
+ 
+ <!-- Decisiones abiertas y quién debe tomarlas. -->
+
+PR-B · README raíz (README.md)
+diff --git a/README.md b/README.md
+index 6c649e3..4afa6a0 100644
+--- a/README.md
++++ b/README.md
+@@ -28,4 +28,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo
+ 
+ ## Contribuir
+ 
+-Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado. Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
++Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
+
+PR-C · Tabla de la ficha (IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md)
+diff --git a/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md b/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
+index 3a7a3b2..150fce5 100644
+--- a/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
++++ b/IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md
+@@ -8,4 +8,6 @@ Extrae el ZIP y abre una terminal aquí con Python 3. Los tres cambios son borra
+ 
+ | PR | Comentario | Cómo se confirmó | ¿Útil? | Decisión |
+ | --- | --- | --- | --- | --- |
+-| | | | | |
++| PR-01 | El umbral baja de `>= 10` a `>= 5`; con 5 unidades a 10 EUR saldrían 45 EUR en vez de 50 EUR. Volver a `>= 10`. | `cierre.py contrastar`: 8 unidades → 72 EUR, esperado 80 EUR. Recalculado a mano: de 5 a 9 unidades la candidata cobra un 10 % menos; con 10 unidades las dos dan 90 EUR. | Sí: cita la regla y el umbral, da un importe que se puede comprobar y una petición concreta. | Corregir (pedir cambios) |
++| PR-02 | Añade `paquete-catering-demo==1.0` y solo está autorizada la biblioteca estándar. Quitar la dependencia. | `cierre.py contrastar` y `Dependencias-candidatas.txt`: la única dependencia candidata no está en la lista permitida (biblioteca estándar). No es un módulo de la biblioteca estándar ni está instalado. | Sí: contrasta con la lista permitida y pide quitarla. | Corregir (pedir cambios) |
++| PR-03 | El README propone `python calcular.py --ayuda`, igual que el contrato de CLI, y no cambia código. Aceptar. | `python calcular.py --ayuda` devuelve «Ayuda local: indica el número de comensales.» y termina con código 0. `cierre.py contrastar` también lo da por bueno. | En parte: la conclusión es correcta, pero solo compara textos y no ejecutó el comando. La evidencia la aporta la comprobación humana. | Aceptar |

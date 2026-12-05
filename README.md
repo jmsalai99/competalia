@@ -28,4 +28,4 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 
 ## Contribuir
 
-Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado. Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.
+Trabaja en una rama y abre una pull request contra `main`. La [plantilla de pull request](.github/pull_request_template.md) pide revisar el `README.md` de cada proyecto afectado e incluye la lista de revisión (regla y umbral, archivos y dependencias permitidos, pruebas reproducibles, comentarios con evidencia y decisión humana: aceptar, corregir o detener). Si añades una carpeta de proyecto nueva, créale un `README.md` y añádela a este índice.

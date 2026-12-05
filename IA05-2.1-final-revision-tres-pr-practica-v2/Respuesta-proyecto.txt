@@ -1,0 +1,7 @@
+- **PR-A: aceptar.** El diff solo añade líneas (+20 a +39) entre «Seguridad y datos» (l.17-18) y «## Pendiente» (l.41), así que no quita ninguna sección (regla de la l.5). Cubre los cinco puntos de Plantilla-PR.md: cuatro casillas en las líneas 24-27 y la «Decisión humana» con aceptar, corregir y detener en las líneas 33-39. Las secciones anteriores al hunk («Qué cambia», «Por qué»…) no aparecen en el diff, así que no puedo confirmar que sigan ahí sin abrir el archivo entero.
+- **PR-B: aceptar.** La línea 55 describe la plantilla tal como queda con PR-A (regla de la l.6), y el enlace a `.github/pull_request_template.md` apunta a un archivo que existe: git status lo muestra como modificado. No hay dependencias nuevas.
+- **PR-C: pedir cambios.** Las decisiones coinciden con lo que imprime `cierre.py contrastar` (regla de la l.7): pedir cambios en PR-01 y PR-02 y aceptar PR-03 (cierre.py:23, 26 y 36). Lo que falla es la evidencia de dos filas:
+  - **PR-03 (l.69):** dice que la herramienta «solo compara textos y no ejecutó el comando», pero cierre.py:27-35 sí ejecuta `calcular.py --ayuda` con `check=True`. Hay que corregir esa frase.
+  - **PR-02 (l.68):** afirma que la dependencia «no es de la biblioteca estándar ni está instalada», pero cierre.py:24-26 solo comprueba que `Dependencias-candidatas.txt` no esté vacío. Eso no se puede comprobar solo con lo que he leído: habría que abrir ese archivo y comprobar el entorno.
+
+Comprobado solo leyendo: no he ejecutado `cierre.py` ni `calcular.py`, y no he cambiado nada.

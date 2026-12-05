@@ -7,12 +7,14 @@ from agente import revisar
 
 parser=argparse.ArgumentParser()
 parser.add_argument("paso",choices=("plantilla","revisar","contrastar"))
+parser.add_argument("--solicitud",default="Solicitud.txt",help="solo para revisar")
+parser.add_argument("--salida",default="Respuesta-rodaje.txt",help="solo para revisar")
 args=parser.parse_args()
 root=Path(__file__).parent
 if args.paso=="plantilla":
     print((root/"Plantilla-PR.md").read_text(encoding="utf-8").strip())
 elif args.paso=="revisar":
-    revisar()
+    revisar(args.solicitud,args.salida)
 else:
     expected=8*10
     threshold=5
