@@ -1,2 +1,2 @@
 def normalizar(valor):
-    return valor.strip()
+    return valor.strip().upper()
