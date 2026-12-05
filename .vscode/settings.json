@@ -1,0 +1,7 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Escribe siempre el mensaje de commit en castellano. Primera línea: resumen breve en imperativo (por ejemplo, «Añade», «Corrige», «Documenta»), sin punto final y de 72 caracteres como máximo. Si hace falta, deja una línea en blanco y explica en castellano qué cambia y por qué."
+    }
+  ]
+}
