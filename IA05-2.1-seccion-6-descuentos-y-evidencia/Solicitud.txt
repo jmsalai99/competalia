@@ -1,0 +1,5 @@
+Usa solo estas tres fuentes. Devuelve tres líneas breves, una por campo:
+UMBRAL | dato literal | fuente
+PEDIDO A | importe esperado y fórmula | fuentes
+REDONDEO | qué queda por confirmar | fuente
+Si un dato no consta, márcalo pendiente. No inventes políticas.
