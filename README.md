@@ -26,6 +26,7 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 | --- | --- | --- |
 | [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
 | [El punto crítico de tu sector](IA05-2.1-sector-revisar-catering-practica/README.md) | Un pedido de catering sin comensales se guardaba como 0 en lugar de conservar 12: reproducir el fallo con la entrada vacía, llevarlo a la lista de revisión citando la fuente y corregir el borrador | [Ficha.md](IA05-2.1-sector-revisar-catering-practica/Ficha.md) |
+| [Reto · Cinco errores sutiles](IA05-2.1-reto-cinco-errores-sutiles-practica/README.md) | Afinar una lista de revisión de Python con una calculadora de pedidos cuya propuesta baja el umbral de descuento de 10 a 5 unidades, y quedarse solo con las observaciones verificables | [Ficha.md](IA05-2.1-reto-cinco-errores-sutiles-practica/Ficha.md) |
 
 ## Requisitos
 
