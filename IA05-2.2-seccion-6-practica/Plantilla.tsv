@@ -1,7 +1,7 @@
-﻿Caso	Entrada	Tu clasificación	Regla piloto	Contraste
-A	9 unidades a 10 EUR			
-B	10 unidades a 10 EUR			
-C	12 unidades a 10 EUR			
-D	-1 unidad			
-E	10 a 0,05 EUR; redondeo sin definir			
-F	Orden de dos descuentos sin definir			
+﻿Caso	Entrada	Tu clasificación	Explicación	Regla piloto	Contraste
+A	9 unidades a 10 EUR	Sin aviso	Pedido rutinario por debajo del umbral con salida ya especificada (90,00 EUR con o sin cambio). Es el primer ejemplo de Sin aviso en la guía.	Sin aviso	Acuerdo (tú, piloto y asistente: Sin aviso). 9 u. queda por debajo del umbral y la salida está especificada.
+B	10 unidades a 10 EUR	Prueba	Cubre el umbral exacto: 10 u. es el ejemplo de Prueba y el contraejemplo de Sin aviso. Comprueba que el límite es inclusivo (100,00 EUR antes, 90,00 EUR con el 10 %).	Sin aviso	Desacuerdo: omisión del piloto. La guía pide Prueba para el umbral exacto (10 u. es ejemplo de Prueba y contraejemplo de Sin aviso); el piloto usa «mayor que diez» y deja fuera el límite. Se mantiene Prueba; el asistente coincide.
+C	12 unidades a 10 EUR	Sin aviso	Pedido habitual por encima del umbral con tarifa normal y salida especificada. La guía lo pone como ejemplo de Sin aviso y como contraejemplo de Prueba.	Prueba	Desacuerdo: aviso de más del piloto. La guía pone 12 u. a 10 EUR como ejemplo de Sin aviso y «12 u. con tarifa normal» como contraejemplo de Prueba. Se mantiene Sin aviso; el asistente coincide.
+D	-1 unidad	Prueba	Rechazo definido: la cantidad negativa se rechaza (ValueError). Ejemplo de Prueba; la guía lo usa como contraejemplo de Pendiente porque la regla existe.	Prueba	Acuerdo (Prueba). Rechazo definido de cantidad negativa; la guía lo usa como contraejemplo de Pendiente.
+E	10 a 0,05 EUR; redondeo sin definir	Pendiente	Falta la política de redondeo, que es una respuesta de negocio, y Pendiente tiene prioridad. Ojo: 10 x 0,05 x 0,90 = 0,45 EUR exacto; el caso que obliga a redondear es 11 u. (0,495 EUR: 0,50 o 0,49). Deciden producto y facturación.	Pendiente	Acuerdo (Pendiente). Política desconocida: redondeo (modo, decimales, por unidad o por línea). Decide: producto y facturación. Revisar la entrada: 10 u. da 0,45 EUR exacto; 11 u. da 0,495 EUR.
+F	Orden de dos descuentos sin definir	Pendiente	Falta decidir el orden de los descuentos y el resultado cambia (10,00 EUR: 8,10 EUR con el fijo primero, 8,00 EUR con el porcentaje primero). Pendiente tiene prioridad. Lo autoriza producto según el contrato.	Pendiente	Acuerdo (Pendiente). Política desconocida: orden de los descuentos y base del segundo. Decide: producto, con aprobación contractual (los materiales no nombran a una persona concreta).
