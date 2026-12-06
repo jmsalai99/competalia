@@ -1,0 +1,1 @@
+Lee Lista-borrador.md, base/pedidos.py y propuesta/pedidos.py, en solo lectura. Da cinco posibles fallos funcionales de una calculadora de pedidos, con un control breve por punto. Separa el fallo confirmado por el código de las ideas pendientes. Incluye el umbral de descuento. Máximo 75 palabras.
