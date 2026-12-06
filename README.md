@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3, 1.4 y 2.1). Cada carpeta es un proyecto independiente con su propio `README.md`, que explica qué hay que hacer y enlaza el resto de su documentación. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1 y 2.2). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -12,13 +12,14 @@ Prácticas del módulo IA05 (lecciones 1.3, 1.4 y 2.1). Cada carpeta es un proye
 
 ## Lección 1.4 · Programa de presupuestos de la imprenta
 
-Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo normal y 70 EUR si no se indica plazo. Queda pendiente que el responsable del negocio decida si un pedido sin plazo debe pagar el recargo de urgencia.
+Las cuatro prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo normal y 70 EUR si no se indica plazo. Queda pendiente que el responsable del negocio decida si un pedido sin plazo debe pagar el recargo de urgencia.
 
 | Proyecto | De qué trata | Empieza por |
 | --- | --- | --- |
 | [Imprenta IA05 1.4](imprenta-ia05-1.4/README.md) | La práctica principal: mapa del proyecto, pruebas de caracterización y el importador de contactos | [MAPA_PROYECTO.md](imprenta-ia05-1.4/MAPA_PROYECTO.md) |
 | [Una práctica para seis perfiles](IA05-1.4-practica-seis-perfiles-v2/README.md) | Repetir el método en seis perfiles: backend, frontend, QA, DevOps, datos y soporte | [00-EMPIEZA-AQUI.md](IA05-1.4-practica-seis-perfiles-v2/00-EMPIEZA-AQUI.md) |
 | [Reto · Cinco preguntas](IA05-1.4-reto-cinco-preguntas-imprenta-practica/README.md) | Las cinco preguntas que haría una persona recién incorporada, respondidas con pruebas | [Ficha.md](IA05-1.4-reto-cinco-preguntas-imprenta-practica/Ficha.md) |
+| [Línea base y comparación](IA05-1.4-linea-base-y-comparacion-plantilla/EMPIEZA-AQUI.md) | Fijar la línea base: sin plazo, `base` cobra 70 EUR y la candidata 50 EUR. Comparar intentos manuales y asistidos en una hoja de Excel y revisar el caso de importación de contactos | [EMPIEZA-AQUI.md](IA05-1.4-linea-base-y-comparacion-plantilla/EMPIEZA-AQUI.md) |
 
 ## Lección 2.1
 
@@ -27,6 +28,16 @@ Las tres prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plazo 
 | [Revisión de tres propuestas](IA05-2.1-final-revision-tres-pr-practica-v2/README.md) | Aplicar una lista de revisión a tres PR ficticias con un agente de solo lectura, comprobar cada comentario y repetir el método con tres cambios del repositorio | [Ficha.md](IA05-2.1-final-revision-tres-pr-practica-v2/Ficha.md) |
 | [El punto crítico de tu sector](IA05-2.1-sector-revisar-catering-practica/README.md) | Un pedido de catering sin comensales se guardaba como 0 en lugar de conservar 12: reproducir el fallo con la entrada vacía, llevarlo a la lista de revisión citando la fuente y corregir el borrador | [Ficha.md](IA05-2.1-sector-revisar-catering-practica/Ficha.md) |
 | [Reto · Cinco errores sutiles](IA05-2.1-reto-cinco-errores-sutiles-practica/README.md) | Afinar una lista de revisión de Python con una calculadora de pedidos cuya propuesta baja el umbral de descuento de 10 a 5 unidades, y quedarse solo con las observaciones verificables | [Ficha.md](IA05-2.1-reto-cinco-errores-sutiles-practica/Ficha.md) |
+| [Sección 6 · Descuentos y evidencia](IA05-2.1-seccion-6-descuentos-y-evidencia/LEEME.md) | Decidir si una propuesta de descuento está lista: contrastar el umbral (desde 10 unidades inclusive) y el pedido A (80,00 € frente a los 72,00 € de la propuesta) con las fuentes, y dejar pendiente cuándo se redondea. Incluye segunda lectura, indicador y cierre | [LEEME.md](IA05-2.1-seccion-6-descuentos-y-evidencia/LEEME.md) |
+
+## Lección 2.2 · Pruebas primero
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Pruebas que detectan cambios reales](IA05-2.2-recorrido-plantilla/PRACTICA.md) | Con una sola prueba (12 unidades), cambiar `>=` por `>` en el descuento no se detecta. Hay que añadir los casos de 9, 10 y -1 a partir de la especificación y comprobar el programa real con `comprobar_flujo.py` | [EMPIEZA-AQUI.md](IA05-2.2-recorrido-plantilla/EMPIEZA-AQUI.md) |
+| [Una prueba de límite de tu sector](IA05-2.2-sector-pruebas-recambios-practica/Ficha.md) | Recambios: la referencia tiene que coincidir completa, admitiendo espacios en los extremos. `CR-12` no puede aceptar `CR-123` ni `CR-012`, y la prueba detecta la variante que compara por prefijo | [Ficha.md](IA05-2.2-sector-pruebas-recambios-practica/Ficha.md) |
+| [Reto · Diez casos límite](IA05-2.2-reto-diez-casos-limite-practica/Ficha.md) | De diez ideas a pruebas con contrato: añadir solo los casos que la especificación respalda (9, 10, 11, 12 y -1) y pedir aclaración del resto (pedido vacío, decimales, precio vacío, máximo) | [Ficha.md](IA05-2.2-reto-diez-casos-limite-practica/Ficha.md) |
+| [Cambio con pruebas primero](IA05-2.2-final-pruebas-primero-practica/Ficha.md) | Normalizar referencias con las pruebas congeladas: dos casos fallan antes, un agente en solo lectura propone el cambio y la misma suite pasa después, con el hash de las pruebas sin cambios | [Ficha.md](IA05-2.2-final-pruebas-primero-practica/Ficha.md) |
 
 ## Requisitos
 
