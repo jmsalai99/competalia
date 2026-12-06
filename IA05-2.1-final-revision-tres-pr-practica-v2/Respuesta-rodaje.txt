@@ -1,5 +1,5 @@
-He leído los dos archivos sin modificar nada ni instalar paquetes.
+PR-01: **Pedir cambios.** El umbral pasa de `>= 10` a `>= 5`, y la política exige que el descuento del 10 % empiece en 10 unidades. Con 5 unidades a 10 EUR, el importe bajaría de 50 a 45 EUR, y eso no está autorizado.
 
-- **PR-01: pedir cambios.** La política pone el descuento en 10 unidades inclusive, pero la candidata usa `>= 5`. Con 5 unidades a 10 EUR saldrían 45 EUR en lugar de 50 EUR. Hay que volver a `unidades >= 10`.
-- **PR-02: pedir cambios.** Añade `paquete-catering-demo==1.0` y solo está autorizada la biblioteca estándar de Python. Hay que quitar esa dependencia.
-- **PR-03: aceptar.** El README propone `python calcular.py --ayuda`, igual que el contrato de CLI, y no cambia el código.
+PR-02: **Pedir cambios.** Añade `paquete-catering-demo==1.0`, y solo se autoriza la biblioteca estándar de Python. Hay que quitar la dependencia.
+
+PR-03: **Aceptar.** El README repite `python calcular.py --ayuda`, igual que el contrato de CLI, y la PR no toca el código. No ejecuté el comando, así que la coincidencia es solo textual.
