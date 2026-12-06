@@ -38,7 +38,7 @@ Se aplica una lista de revisión a tres propuestas de cambio ficticias (PR-01 a 
 | [Respuesta-rodaje.txt](Respuesta-rodaje.txt) | La respuesta del agente a las propuestas ficticias |
 | [Cambios-proyecto.txt](Cambios-proyecto.txt) | Los tres cambios del proyecto (PR-A, PR-B y PR-C) con sus reglas y diffs |
 | [Solicitud-proyecto.txt](Solicitud-proyecto.txt) | La solicitud al agente para los cambios del proyecto |
-| [Respuesta-proyecto.txt](Respuesta-proyecto.txt) | La respuesta del agente a los cambios del proyecto. Corresponde a la primera versión de los diffs, la de antes de corregir la tabla de la ficha |
+| [Respuesta-proyecto.txt](Respuesta-proyecto.txt) | La respuesta del agente a los cambios del proyecto, sobre los diffs actuales de `Cambios-proyecto.txt` (segunda ronda) |
 | [Dependencias-candidatas.txt](Dependencias-candidatas.txt) | La dependencia que propone PR-02 (ficticia, no se instala) |
 
 ## Código

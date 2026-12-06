@@ -1,6 +1,6 @@
 # Tres cambios autorizados del repositorio competalia (desde e9d3457)
 
-Diffs regenerados contra e9d3457 (el commit anterior a estos cambios) después de corregir la tabla de la ficha. Respuesta-proyecto.txt corresponde a la versión anterior de estos diffs.
+Diffs regenerados contra e9d3457 (el commit anterior a estos cambios) después de corregir la tabla de la ficha. Respuesta-proyecto.txt corresponde a estos diffs (segunda ronda de revisión).
 Fuera de esta revisión: agente.py y cierre.py (opciones --solicitud y --salida).
 
 Reglas del proyecto:
