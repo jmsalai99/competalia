@@ -1,0 +1,1 @@
+Se descuenta un 10 % desde 10 unidades inclusive. A 10 EUR por unidad: 9 son 90 EUR; 10 son 90 EUR; 12 son 108 EUR. Se rechazan cantidades negativas. El equipo aún no confirma un máximo, los errores de interfaz ni la política monetaria de precios de más de dos decimales.

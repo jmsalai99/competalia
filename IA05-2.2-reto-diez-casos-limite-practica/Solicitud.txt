@@ -1,0 +1,1 @@
+Lee pedidos.py, test_pedidos.py y Contrato.txt en solo lectura. Propón exactamente diez casos breves en una línea cada uno. Señala cuáles tienen resultado claro y cuáles necesitan aclaración. Incluye 9, 10, 12 y -1 unidades y un caso de redondeo. No edites nada.
