@@ -1,0 +1,4 @@
+Función normalizar_referencia(valor). La entrada es una cadena.
+Se quitan espacios de los extremos y se pasa a mayúscula.
+Si la entrada solo contiene espacios, devuelve una cadena vacía.
+Solo se autoriza cambiar referencias.py. Las pruebas permanecen fijas.
