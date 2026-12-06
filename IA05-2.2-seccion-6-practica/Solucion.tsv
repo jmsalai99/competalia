@@ -1,0 +1,7 @@
+﻿Caso	Entrada	Tu clasificación	Regla piloto	Contraste
+A	9 unidades a 10 EUR	Sin aviso	Sin aviso	Coincide
+B	10 unidades a 10 EUR	Prueba	Sin aviso	Omisión
+C	12 unidades a 10 EUR	Sin aviso	Prueba	Aviso de más
+D	-1 unidad	Prueba	Prueba	Coincide
+E	10 a 0,05 EUR; redondeo sin definir	Pendiente	Pendiente	Revisión humana
+F	Orden de dos descuentos sin definir	Pendiente	Pendiente	Revisión humana

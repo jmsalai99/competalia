@@ -1,0 +1,7 @@
+﻿Caso	Entrada	Tu clasificación	Regla piloto	Contraste
+A	9 unidades a 10 EUR			
+B	10 unidades a 10 EUR			
+C	12 unidades a 10 EUR			
+D	-1 unidad			
+E	10 a 0,05 EUR; redondeo sin definir			
+F	Orden de dos descuentos sin definir			

@@ -1,0 +1,5 @@
+Aplica la guía adjunta a las seis entradas ficticias. Devuelve cada ID con una
+etiqueta, la regla concreta que la justifica y una señal que pueda cambiarla.
+Usa solo estas categorías: Prueba, Sin aviso, Pendiente. Ante una política de
+negocio ausente marca Pendiente y explica qué pregunta hay que elevar.
+No modifiques la guía ni completes datos por tu cuenta.

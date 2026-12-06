@@ -1,0 +1,4 @@
+﻿Etiqueta	Cuándo usarla	Dos ejemplos	Contraejemplo
+Prueba	Cubre el umbral exacto o un rechazo definido.	10 u.; -1 u.	12 u. con tarifa normal.
+Sin aviso	Pedido rutinario con salida ya especificada.	9 u. a 10 EUR; 12 u. a 10 EUR.	10 u. justo en el límite.
+Pendiente	Falta respuesta de negocio. Tiene prioridad.	Redondeo sin definir; orden de descuentos sin definir.	Cantidad negativa con regla de rechazo.
