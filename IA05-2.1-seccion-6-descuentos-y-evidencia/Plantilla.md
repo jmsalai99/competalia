@@ -6,17 +6,17 @@
 
 | Campo | Resultado del borrador | Fuente y extracto literal | Tipo | Contraste | Estado |
 | --- | --- | --- | --- | --- | --- |
-| Umbral | | | Literal | | |
-| Pedido A | | | Cálculo | | |
-| Momento del redondeo | | | Pendiente | | |
+| Umbral | 10 unidades inclusive | F1: «10 % de descuento desde 10 unidades inclusive» | Literal | `base/pedidos.py` usa `MINIMO = 10` (coincide). `pedidos.py` usa `MINIMO = 5` (contradice F1) | Correcto |
+| Pedido A | 80,00 EUR = 8 × 10,00 EUR, sin descuento (8 < 10) | F2: «Pedido A: 8 unidades a 10,00 EUR»; F1: umbral de 10 | Cálculo | Base: `total_eur 80.00` (coincide). Propuesta: `total_eur 72.00` (aplica un 10 % que F1 no permite) | Correcto |
+| Momento del redondeo | Pendiente: al final o por unidad | F3: «La ficha de negocio no define en qué momento redondear» | Pendiente | `comparar_redondeo.py` con el pedido B: 0,45 EUR redondeando al final y 0,40 EUR por unidad | Correcto (pendiente respaldado) |
 
-Campos respaldados: ___ de 3. Afirmaciones inventadas o incorrectas: ___.
+Campos respaldados: 3 de 3. Afirmaciones inventadas o incorrectas: 0.
 Cuenta «pendiente» como correcto cuando la fuente sostiene que la regla queda abierta y no rellenas el dato.
 
-Decisión (aceptar, corregir o detener):
-Evidencia principal:
-Persona responsable de resolver el requisito pendiente:
-Segunda lectura (fuente y campo):
+Decisión (aceptar, corregir o detener): Corregir. La propuesta debe volver a `MINIMO = 10`.
+Evidencia principal: F1 («desde 10 unidades inclusive») y las salidas del pedido A: 80.00 en la base y 72.00 en la propuesta.
+Persona responsable de resolver el requisito pendiente: Negocio o producto, que debe decidir cuándo redondear.
+Segunda lectura (fuente y campo): Pendiente. Debe hacerla otra persona o una sesión nueva.
 
 ## Comprueba
 
