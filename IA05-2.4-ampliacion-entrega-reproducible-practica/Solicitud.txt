@@ -1,0 +1,1 @@
+Lee README-borrador.md y pedidos.py en solo lectura. Propón un README de 5 líneas con dos comandos, las dos etiquetas esperadas y el comando de pruebas. Usa estas salidas comprobadas: WEB-AB-12 y ALM-AB-12. No edites nada.
