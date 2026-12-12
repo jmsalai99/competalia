@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1 y 2.2). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1, 2.2 y 2.4). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -39,6 +39,18 @@ Las cuatro prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plaz
 | [Reto · Diez casos límite](IA05-2.2-reto-diez-casos-limite-practica/Ficha.md) | De diez ideas a pruebas con contrato: añadir solo los casos que la especificación respalda (9, 10, 11, 12 y -1) y pedir aclaración del resto (pedido vacío, decimales, precio vacío, máximo) | [Ficha.md](IA05-2.2-reto-diez-casos-limite-practica/Ficha.md) |
 | [Cambio con pruebas primero](IA05-2.2-final-pruebas-primero-practica/Ficha.md) | Normalizar referencias con las pruebas congeladas: dos casos fallan antes, un agente en solo lectura propone el cambio y la misma suite pasa después, con el hash de las pruebas sin cambios | [Ficha.md](IA05-2.2-final-pruebas-primero-practica/Ficha.md) |
 | [Sección 6 · Clasificar casos de prueba](IA05-2.2-seccion-6-practica/00-Abrir-seccion-6.md) | Clasificar seis casos de un descuento del 10 % desde 10 unidades inclusive como Prueba, Sin aviso o Pendiente con `Guia.tsv`, y evaluar una regla piloto que usa «mayor que diez»: deja sin aviso el umbral exacto (B), avisa de más en un pedido habitual (C) y deja dos pendientes (redondeo y orden de descuentos). `comprobar_descuento.py` calcula los importes. Incluye segunda lectura, indicador y seis incidencias propias | [Empieza-aqui.md](IA05-2.2-seccion-6-practica/Empieza-aqui.md) |
+
+## Lección 2.4 · Refactorizar y documentar
+
+Las prácticas usan dos programas pequeños que generan etiquetas para dos canales y repiten la misma limpieza de la referencia. El refactor la unifica sin cambiar los prefijos.
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Refactorizar y verificar el README](IA05-2.4-recorrido-plantilla/PRACTICA.md) | Eliminar el duplicado en dos pasos, con las mismas tres pruebas después de cada uno, y corregir un `README.md` cuyo comando falla a propósito | [EMPIEZA-AQUI.md](IA05-2.4-recorrido-plantilla/EMPIEZA-AQUI.md) |
+| [Refactor de referencias](IA05-2.4-sector-refactor-referencias-practica/README.md) | Extraer la normalización de los canales tienda y almacén, comparar las salidas antes y después (`TD-CR-12` y `AL-CR-12`) y registrar dudas y pendientes | [Ficha.md](IA05-2.4-sector-refactor-referencias-practica/Ficha.md) |
+| [Refactor y descripción de la PR](IA05-2.4-refactor-y-descripcion-PR-plantilla/EMPIEZA-AQUI-PR.md) | El mismo refactor de referencias, con una plantilla y un ejemplo para redactar una solicitud de cambios revisable | [EMPIEZA-AQUI-PR.md](IA05-2.4-refactor-y-descripcion-PR-plantilla/EMPIEZA-AQUI-PR.md) |
+| [Ampliación · Entrega reproducible](IA05-2.4-ampliacion-entrega-reproducible-practica/README.md) | Corregir un borrador de README cuyo comando sale con código 2 y comprobar que otra persona puede generar `WEB-AB-12` y `ALM-AB-12` solo con las instrucciones | [Ficha.md](IA05-2.4-ampliacion-entrega-reproducible-practica/Ficha.md) |
+| [Cierre con informe de deuda](IA05-2.4-final-informe-deuda-practica/README.md) | Cerrar el refactor de etiquetas con `cierre.py`: ver el cambio, repetir las pruebas en el original y la copia, y dejar pendiente el formato de un tercer canal hasta tener ejemplos | [Ficha.md](IA05-2.4-final-informe-deuda-practica/Ficha.md) |
 
 ## Requisitos
 
