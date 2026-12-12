@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1, 2.2 y 2.4). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1, 2.2, 2.4 y 3.1). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -54,11 +54,18 @@ Las seis primeras prácticas usan dos programas pequeños que generan etiquetas 
 | [Segunda lectura y entrega](IA05-2.4-segunda-lectura-y-entrega-plantilla/README.md) | Comprobar como destinatario que el README se sigue sin preguntar nada (tres comandos de tres) y que el resumen para relevo conserva las reglas, incluido el rechazo del código vacío. Repite el método con el procedimiento para añadir un proyecto a este repositorio | [EMPIEZA-AQUI.md](IA05-2.4-segunda-lectura-y-entrega-plantilla/EMPIEZA-AQUI.md) |
 | [Reto · Notas de versión](IA05-2.4-reto-notas-de-version-practica/README.md) | Convertir veinte commits ficticios en dos notas públicas vinculadas a su SHA, con un agente de solo lectura y una segunda lectura, separando los cambios internos y los que el historial no sustenta | [Ficha.md](IA05-2.4-reto-notas-de-version-practica/Ficha.md) |
 
+## Lección 3.1 · Validar respuestas y estimar el coste
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Valida una respuesta y proyecta el coste](IA05-3.1-pruebalo-desde-cero-plantilla-v2/README.md) | Rechazar una clasificación de soporte con una categoría desconocida (`urgente`), comprobar las respuestas de tres modelos frente a una referencia (10/10) y proyectar el coste de mil llamadas a partir de los tokens y las tarifas (2,00 USD con los datos de ejemplo) | [EMPIEZA-AQUI.md](IA05-3.1-pruebalo-desde-cero-plantilla-v2/EMPIEZA-AQUI.md) |
+
 ## Requisitos
 
 - Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior.
 - Git.
 - Para los pasos con agente, acceso autorizado a Claude Code. Siempre es opcional.
+- Para medir una llamada real en la lección 3.1, un proyecto de API autorizado. También es opcional.
 
 ## Contribuir
 
