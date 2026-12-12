@@ -1,20 +1,20 @@
-c11801e Versiona la lista de verificación del equipo
-8b7d234 Actualiza la guía de contribución
-2636f54 Documenta el mensaje para referencias vacías
-8b3f3c0 Corrige el comando de almacén en el README
-99cf0ec Agrega prueba del prefijo de almacén
-89cd631 Distingue el prefijo de almacén
-d512e9c Actualiza notas internas del equipo
-ec88fd1 Ordena los imports del programa
-b8638fb Rechaza referencias vacías con un mensaje visible
-a4d19f0 Añade un fixture de referencia vacía
-132c367 Corrige una errata de desarrollo
-6669cdd Conserva el prefijo WEB al normalizar
-d6b8850 Simplifica un comentario interno
-9cfd56e Renombra una variable del helper
-8e3a1b9 Extrae un helper interno de normalización
-f2a1a87 Añade caso de prueba para referencia con espacios
-aed91e8 Aclara el nombre de la sede
-fd84b47 Añade ejemplo de etiqueta web
-9b397e3 Ajusta el espaciado de la ventana
-18d167e Documenta cómo abrir la calculadora
+9ed9561 Versiona la lista de verificación del equipo
+53b2e9b Actualiza la guía de contribución
+5453d14 Documenta el mensaje para referencias vacías
+1882186 Corrige el comando de almacén en el README
+69f73c2 Agrega prueba del prefijo de almacén
+99d44e0 Distingue el prefijo de almacén
+3ec8e3a Actualiza notas internas del equipo
+7d77792 Ordena los imports del programa
+d535c1e Rechaza referencias vacías con un mensaje visible
+50b4325 Añade un fixture de referencia vacía
+dab70cf Corrige una errata de desarrollo
+62c7c3e Conserva el prefijo WEB al normalizar
+f7683e3 Simplifica un comentario interno
+b91cdef Renombra una variable del helper
+205e9ac Extrae un helper interno de normalización
+ae3094f Añade caso de prueba para referencia con espacios
+69a935d Aclara el nombre de la sede
+0654f96 Añade ejemplo de etiqueta web
+2c992cf Ajusta el espaciado de la ventana
+3b30499 Documenta cómo abrir la calculadora
