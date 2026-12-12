@@ -10,3 +10,12 @@ espacios. En Windows, usa py -3 si no reconoce python.
 
 Las dos primeras salidas deben ser WEB-AB-12 y ALM-AB-12. Las tres pruebas deben
 pasar. Una referencia vacía se rechaza; corrígela antes de repetir.
+
+## Documentos de la práctica
+
+- [Ficha de segunda lectura · Etiquetas](Ficha-segunda-lectura-etiquetas.md):
+  salidas reales de estos comandos, comprobación del resumen y nota de versión.
+- [Procedimiento para añadir un proyecto](Procedimiento-nuevo-proyecto.md):
+  propuesta pendiente de aprobación.
+- [Ficha de segunda lectura · Proyecto nuevo](Ficha-segunda-lectura-nuevo-proyecto.md):
+  prueba de ese procedimiento frente a la versión anterior.
