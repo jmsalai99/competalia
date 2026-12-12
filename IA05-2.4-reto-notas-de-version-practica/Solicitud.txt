@@ -1,0 +1,1 @@
+Lee Historial.txt. Resume estos veinte commits en dos notas públicas breves con su SHA, centradas en el rechazo de referencias vacías y el comando de almacén en el README. Señala un cambio interno que excluirías. Si falta evidencia, no inventes comportamiento. Solo lectura.

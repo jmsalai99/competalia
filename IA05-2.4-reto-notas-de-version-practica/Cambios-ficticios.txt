@@ -1,0 +1,20 @@
+Documenta cómo abrir la calculadora
+Ajusta el espaciado de la ventana
+Añade ejemplo de etiqueta web
+Aclara el nombre de la sede
+Añade caso de prueba para referencia con espacios
+Extrae un helper interno de normalización
+Renombra una variable del helper
+Simplifica un comentario interno
+Conserva el prefijo WEB al normalizar
+Corrige una errata de desarrollo
+Añade un fixture de referencia vacía
+Rechaza referencias vacías con un mensaje visible
+Ordena los imports del programa
+Actualiza notas internas del equipo
+Distingue el prefijo de almacén
+Agrega prueba del prefijo de almacén
+Corrige el comando de almacén en el README
+Documenta el mensaje para referencias vacías
+Actualiza la guía de contribución
+Versiona la lista de verificación del equipo
