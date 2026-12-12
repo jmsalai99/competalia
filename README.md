@@ -42,7 +42,7 @@ Las cuatro prácticas usan el mismo programa: 100 copias cuestan 50 EUR con plaz
 
 ## Lección 2.4 · Refactorizar y documentar
 
-Las prácticas usan dos programas pequeños que generan etiquetas para dos canales y repiten la misma limpieza de la referencia. El refactor la unifica sin cambiar los prefijos.
+Las cinco primeras prácticas usan dos programas pequeños que generan etiquetas para dos canales y repiten la misma limpieza de la referencia. El refactor la unifica sin cambiar los prefijos. El reto final no incluye esos programas: parte de un historial de veinte commits ficticios y lo convierte en notas de versión para usuarios.
 
 | Proyecto | De qué trata | Empieza por |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ Las prácticas usan dos programas pequeños que generan etiquetas para dos canal
 | [Refactor y descripción de la PR](IA05-2.4-refactor-y-descripcion-PR-plantilla/EMPIEZA-AQUI-PR.md) | El mismo refactor de referencias, con una plantilla y un ejemplo para redactar una solicitud de cambios revisable | [EMPIEZA-AQUI-PR.md](IA05-2.4-refactor-y-descripcion-PR-plantilla/EMPIEZA-AQUI-PR.md) |
 | [Ampliación · Entrega reproducible](IA05-2.4-ampliacion-entrega-reproducible-practica/README.md) | Corregir un borrador de README cuyo comando sale con código 2 y comprobar que otra persona puede generar `WEB-AB-12` y `ALM-AB-12` solo con las instrucciones | [Ficha.md](IA05-2.4-ampliacion-entrega-reproducible-practica/Ficha.md) |
 | [Cierre con informe de deuda](IA05-2.4-final-informe-deuda-practica/README.md) | Cerrar el refactor de etiquetas con `cierre.py`: ver el cambio, repetir las pruebas en el original y la copia, y dejar pendiente el formato de un tercer canal hasta tener ejemplos | [Ficha.md](IA05-2.4-final-informe-deuda-practica/Ficha.md) |
+| [Reto · Notas de versión](IA05-2.4-reto-notas-de-version-practica/README.md) | Convertir veinte commits ficticios en dos notas públicas vinculadas a su SHA, con un agente de solo lectura y una segunda lectura, separando los cambios internos y los que el historial no sustenta | [Ficha.md](IA05-2.4-reto-notas-de-version-practica/Ficha.md) |
 
 ## Requisitos
 

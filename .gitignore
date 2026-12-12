@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 
+# Repositorio Git anidado que genera reto.py (IA05-2.4)
+historial-local/
+
 # Secretos y credenciales: nunca se versionan
 .env
 .env.*

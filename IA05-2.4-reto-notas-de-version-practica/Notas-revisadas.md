@@ -1,4 +1,3 @@
 Notas para usuarios:
-- Las referencias vacías muestran un mensaje de rechazo.
-- Se corrigió el comando de almacén en la guía.
-El helper interno queda fuera de las notas para usuarios.
+- Las referencias vacías ahora se rechazan con un mensaje visible. (d535c1e)
+- Se corrigió el comando de almacén en el README. (1882186)
