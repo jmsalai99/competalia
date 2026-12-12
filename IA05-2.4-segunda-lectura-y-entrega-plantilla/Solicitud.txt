@@ -1,0 +1,4 @@
+Redacta para un compañero una entrega con situación, evidencia, propuesta y
+pendientes. Usa solo README-borrador.md, la sintaxis de pedidos.py y las salidas
+reales que pego debajo. Escribe comandos copiables y resultados esperados.
+Si falta un dato, pregunta o déjalo pendiente. No incluyas datos personales.
