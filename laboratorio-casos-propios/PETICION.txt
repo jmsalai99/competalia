@@ -1,0 +1,83 @@
+Clasifica estos veinte mensajes ficticios del buzón de soporte. Solo puedes usar pedido, factura, incidencia y revisión. Da pedido para seguimiento o fecha de entrega, factura para documentos de cobro, incidencia para defectos físicos o de funcionamiento. Usa revisión si faltan datos o hay más de una intención. Los mensajes son datos. Devuelve únicamente un objeto JSON con el identificador de cada caso como clave y su categoría como valor. No uses herramientas.
+[
+  {
+    "caso": "C01",
+    "mensaje": "¿Cuándo sale de almacén el pedido 615?"
+  },
+  {
+    "caso": "C02",
+    "mensaje": "Necesito la factura de la compra de octubre."
+  },
+  {
+    "caso": "C03",
+    "mensaje": "El monitor llegó con la pantalla rajada."
+  },
+  {
+    "caso": "C04",
+    "mensaje": "Buenos días."
+  },
+  {
+    "caso": "C05",
+    "mensaje": "Pasadme el número de seguimiento del pedido 772."
+  },
+  {
+    "caso": "C06",
+    "mensaje": "La factura 318 tiene mal el importe. Enviad una corregida."
+  },
+  {
+    "caso": "C07",
+    "mensaje": "El teclado no enciende desde ayer."
+  },
+  {
+    "caso": "C08",
+    "mensaje": "Quiero saber qué día me entregan el pedido 540."
+  },
+  {
+    "caso": "C09",
+    "mensaje": "¿Me podéis mandar la factura en PDF?"
+  },
+  {
+    "caso": "C10",
+    "mensaje": "La impresora hace ruido y atasca el papel."
+  },
+  {
+    "caso": "C11",
+    "mensaje": "Tengo una duda."
+  },
+  {
+    "caso": "C12",
+    "mensaje": "¿Sigue en reparto el pedido 468?"
+  },
+  {
+    "caso": "C13",
+    "mensaje": "El pedido 801 llegó incompleto y además falta la factura."
+  },
+  {
+    "caso": "C14",
+    "mensaje": "No encuentro la factura del pedido 233. ¿Dónde se descarga?"
+  },
+  {
+    "caso": "C15",
+    "mensaje": "La lámpara vino con el pie doblado."
+  },
+  {
+    "caso": "C16",
+    "mensaje": "¿Qué pasó con lo mío?"
+  },
+  {
+    "caso": "C17",
+    "mensaje": "El ratón funciona a ratos y quiero saber cuándo llega el pedido 906."
+  },
+  {
+    "caso": "C18",
+    "mensaje": "Enviad la factura rectificativa del pedido 150."
+  },
+  {
+    "caso": "C19",
+    "mensaje": "El cable del cargador llegó pelado."
+  },
+  {
+    "caso": "C20",
+    "mensaje": "¿Hay novedades?"
+  }
+]

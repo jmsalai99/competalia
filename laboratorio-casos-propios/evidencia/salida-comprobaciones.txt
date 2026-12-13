@@ -1,0 +1,13 @@
+> python validar_esquema.py claude.json
+claude.json: formato válido · 20/20 · revisar: ninguno
+
+> python practica.py fallo
+C13 · El pedido 801 llegó incompleto y además falta la factura.
+RECHAZADO · Una categoría no pertenece al esquema.
+El caso mezcla dos intenciones. Ruta prevista: revisión humana.
+(código de salida 2)
+
+> python validar_esquema.py evidencia/opus-5.5-intento-{1,2,3}.json
+evidencia/opus-5.5-intento-1.json: formato válido · 20/20 · revisar: ninguno
+evidencia/opus-5.5-intento-2.json: formato válido · 20/20 · revisar: ninguno
+evidencia/opus-5.5-intento-3.json: formato válido · 20/20 · revisar: ninguno
