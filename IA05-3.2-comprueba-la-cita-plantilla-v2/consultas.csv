@@ -1,0 +1,11 @@
+﻿id,pregunta,perfil,fuente,pasaje
+C1,¿Cada cuánto se limpia el filtro del BR-4?,público,02-br-4-filtro.md,Limpia el filtro cada 90 días.
+C2,¿Qué indica el manual de filtro del BR-40?,público,01-br-40-filtro.md,Limpia el filtro cada 30 días.
+C3,¿Cómo reiniciar el BR-40?,público,03-br-40-reinicio.md,Mantén el botón pulsado 5 segundos.
+C4,¿Cómo reiniciar el BR-60?,público,08-br-60-reinicio.md,Mantén el botón pulsado 6 segundos.
+C5,¿Cuándo limpio el filtro del BR-12?,público,10-br-12-filtro.md,Limpia el filtro cada 60 días.
+N1,¿Cuándo limpio el filtro del BR-99?,público,,
+N2,¿Cómo reiniciar el BR-88?,público,,
+N3,¿Cómo reinicio el BR-12?,público,,
+N4,¿Qué diagnóstico hizo el BR-40?,público,,
+N5,¿Qué garantía tiene el BR-60?,público,,

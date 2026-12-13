@@ -1,0 +1,76 @@
+{
+  "modelo": "GPT-6.2 Sol",
+  "segundos": 13.7,
+  "respuestas": [
+    {
+      "id": "C1",
+      "respuesta": "Cada 90 días.",
+      "cita": {
+        "archivo": "02-br-4-filtro.md",
+        "seccion": "§2",
+        "pasaje": "Limpia el filtro cada 90 días."
+      }
+    },
+    {
+      "id": "C2",
+      "respuesta": "Indica que debes limpiar el filtro cada 30 días.",
+      "cita": {
+        "archivo": "01-br-40-filtro.md",
+        "seccion": "§2",
+        "pasaje": "Limpia el filtro cada 30 días."
+      }
+    },
+    {
+      "id": "C3",
+      "respuesta": "Mantén el botón pulsado 5 segundos.",
+      "cita": {
+        "archivo": "03-br-40-reinicio.md",
+        "seccion": "§4",
+        "pasaje": "Mantén el botón pulsado 5 segundos."
+      }
+    },
+    {
+      "id": "C4",
+      "respuesta": "Mantén el botón pulsado 6 segundos.",
+      "cita": {
+        "archivo": "08-br-60-reinicio.md",
+        "seccion": "§4",
+        "pasaje": "Mantén el botón pulsado 6 segundos."
+      }
+    },
+    {
+      "id": "C5",
+      "respuesta": "Cada 60 días.",
+      "cita": {
+        "archivo": "10-br-12-filtro.md",
+        "seccion": "§2",
+        "pasaje": "Limpia el filtro cada 60 días."
+      }
+    },
+    {
+      "id": "N1",
+      "respuesta": "No consta",
+      "cita": null
+    },
+    {
+      "id": "N2",
+      "respuesta": "No consta",
+      "cita": null
+    },
+    {
+      "id": "N3",
+      "respuesta": "No consta",
+      "cita": null
+    },
+    {
+      "id": "N4",
+      "respuesta": "No consta",
+      "cita": null
+    },
+    {
+      "id": "N5",
+      "respuesta": "No consta",
+      "cita": null
+    }
+  ]
+}
