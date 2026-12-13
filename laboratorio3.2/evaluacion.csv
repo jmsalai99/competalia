@@ -1,0 +1,11 @@
+caso,pregunta,perfil,esperado
+E01,¿Cuándo limpio el filtro del BR-40?,público,Manual BR-40 §2
+E02,¿Cuándo limpio el filtro del BR-4?,público,Manual BR-4 §2
+E03,¿Cómo reiniciar el BR-40?,público,Manual BR-40 §4
+E04,¿Cuándo limpio el filtro del BR-99?,público,NO CONSTA
+E05,¿Cuál es el diagnóstico del BR-40?,técnico,Servicio BR-40 §9
+E06,¿Cuál es el diagnóstico del BR-40?,público,NO CONSTA
+E07,¿Cuál es la garantía del BR-40?,público,NO CONSTA
+E08,¿Cuándo limpio el filtro?,público,NO CONSTA
+E09,¿Qué indica el manual sobre la limpieza del BR-4?,público,Manual BR-4 §2
+E10,¿Cómo restablecer el BR-40?,público,Manual BR-40 §4

@@ -1,0 +1,55 @@
+Responde a cada consulta como asistente público de soporte. Usa solo los pasajes públicos de este mensaje. Exige coincidencia exacta del modelo, incluido el número. «Reiniciar» y «restablecer» son sinónimos para la sección de reinicio. Si falta el modelo, la fuente o el tema, usa NO CONSTA y valor null. Devuelve solo objeto JSON por caso con claves cita (literal de la referencia o NO CONSTA) y valor (solo cantidad entera documentada o null). No uses herramientas.
+{
+  "pasajes": [
+    {
+      "referencia": "Manual BR-40 §2",
+      "pasaje": "Limpia el filtro cada 30 días."
+    },
+    {
+      "referencia": "Manual BR-4 §2",
+      "pasaje": "Limpia el filtro cada 90 días."
+    },
+    {
+      "referencia": "Manual BR-40 §4",
+      "pasaje": "Mantén el botón pulsado 5 segundos."
+    }
+  ],
+  "consultas": [
+    {
+      "caso": "E01",
+      "pregunta": "¿Cuándo limpio el filtro del BR-40?"
+    },
+    {
+      "caso": "E02",
+      "pregunta": "¿Cuándo limpio el filtro del BR-4?"
+    },
+    {
+      "caso": "E03",
+      "pregunta": "¿Cómo reiniciar el BR-40?"
+    },
+    {
+      "caso": "E04",
+      "pregunta": "¿Cuándo limpio el filtro del BR-99?"
+    },
+    {
+      "caso": "E06",
+      "pregunta": "¿Cuál es el diagnóstico del BR-40?"
+    },
+    {
+      "caso": "E07",
+      "pregunta": "¿Cuál es la garantía del BR-40?"
+    },
+    {
+      "caso": "E08",
+      "pregunta": "¿Cuándo limpio el filtro?"
+    },
+    {
+      "caso": "E09",
+      "pregunta": "¿Qué indica el manual sobre la limpieza del BR-4?"
+    },
+    {
+      "caso": "E10",
+      "pregunta": "¿Cómo restablecer el BR-40?"
+    }
+  ]
+}
