@@ -1,0 +1,222 @@
+[
+  {
+    "caso": "C01",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 0,
+    "escritura_cache": 3363,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C02",
+    "esperado": "factura",
+    "http": 200,
+    "categoria": "factura",
+    "entrada": 2,
+    "salida": 54,
+    "lectura_cache": 0,
+    "escritura_cache": 3357,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C03",
+    "esperado": "incidencia",
+    "http": 200,
+    "categoria": "incidencia",
+    "entrada": 2,
+    "salida": 56,
+    "lectura_cache": 0,
+    "escritura_cache": 3360,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C04",
+    "esperado": "revisión",
+    "http": 200,
+    "categoria": "revisión",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 0,
+    "escritura_cache": 3358,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C05",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 739,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C06",
+    "esperado": "factura",
+    "http": 200,
+    "categoria": "factura",
+    "entrada": 2,
+    "salida": 54,
+    "lectura_cache": 2624,
+    "escritura_cache": 732,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C07",
+    "esperado": "incidencia",
+    "http": 200,
+    "categoria": "incidencia",
+    "entrada": 2,
+    "salida": 56,
+    "lectura_cache": 2624,
+    "escritura_cache": 735,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C08",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 744,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C09",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 739,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C10",
+    "esperado": "factura",
+    "http": 200,
+    "categoria": "factura",
+    "entrada": 2,
+    "salida": 54,
+    "lectura_cache": 2624,
+    "escritura_cache": 739,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C11",
+    "esperado": "incidencia",
+    "http": 200,
+    "categoria": "incidencia",
+    "entrada": 2,
+    "salida": 56,
+    "lectura_cache": 2624,
+    "escritura_cache": 733,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C12",
+    "esperado": "revisión",
+    "http": 200,
+    "categoria": "revisión",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 733,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C13",
+    "esperado": "revisión",
+    "http": 200,
+    "categoria": "revisión",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 737,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C14",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 739,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C15",
+    "esperado": "factura",
+    "http": 200,
+    "categoria": "factura",
+    "entrada": 2,
+    "salida": 54,
+    "lectura_cache": 2624,
+    "escritura_cache": 739,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C16",
+    "esperado": "incidencia",
+    "http": 200,
+    "categoria": "incidencia",
+    "entrada": 2,
+    "salida": 56,
+    "lectura_cache": 2624,
+    "escritura_cache": 737,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C17",
+    "esperado": "pedido",
+    "http": 200,
+    "categoria": "pedido",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 736,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C18",
+    "esperado": "factura",
+    "http": 200,
+    "categoria": "factura",
+    "entrada": 2,
+    "salida": 54,
+    "lectura_cache": 2624,
+    "escritura_cache": 736,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C19",
+    "esperado": "incidencia",
+    "http": 200,
+    "categoria": "incidencia",
+    "entrada": 2,
+    "salida": 56,
+    "lectura_cache": 2624,
+    "escritura_cache": 742,
+    "modelo": "claude-sonnet-5-5"
+  },
+  {
+    "caso": "C20",
+    "esperado": "revisión",
+    "http": 200,
+    "categoria": "revisión",
+    "entrada": 2,
+    "salida": 55,
+    "lectura_cache": 2624,
+    "escritura_cache": 734,
+    "modelo": "claude-sonnet-5-5"
+  }
+]
