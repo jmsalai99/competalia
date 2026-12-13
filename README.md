@@ -59,10 +59,14 @@ Las seis primeras prácticas usan dos programas pequeños que generan etiquetas 
 | Proyecto | De qué trata | Empieza por |
 | --- | --- | --- |
 | [Valida una respuesta y proyecta el coste](IA05-3.1-pruebalo-desde-cero-plantilla-v2/README.md) | Rechazar una clasificación de soporte con una categoría desconocida (`urgente`), comprobar las respuestas de tres modelos frente a una referencia (10/10) y proyectar el coste de mil llamadas a partir de los tokens y las tarifas (2,00 USD con los datos de ejemplo) | [EMPIEZA-AQUI.md](IA05-3.1-pruebalo-desde-cero-plantilla-v2/EMPIEZA-AQUI.md) |
+| [Compara modelos y protege tu presupuesto](IA05-3.1-Claude-GPT-Gemini-plantilla-v2/EMPIEZA-AQUI.md) | Clasificar diez mensajes de soporte con Claude, GPT y Gemini, comprobar cada respuesta con `comprobar.py` (10/10 en las tres) y ver con `limite_local.py` cómo una cuota local bloquea la segunda petición antes de enviarla | [EMPIEZA-AQUI.md](IA05-3.1-Claude-GPT-Gemini-plantilla-v2/EMPIEZA-AQUI.md) |
+| [Controles de gasto](IA05-3.1-controles-gasto-plantilla/EMPIEZA-AQUI.md) | Los mismos mensajes y la misma cuota local, con una ficha para registrar el importe mensual, la alerta y el tope del proveedor. Sin API conectada, esos ajustes quedan como «Consola pendiente» | [FICHA-CONTROL-DE-GASTO.md](IA05-3.1-controles-gasto-plantilla/FICHA-CONTROL-DE-GASTO.md) |
+| [Servicio de tu sector con una excepción](IA05-3.1-sector-prototipo-con-excepcion-practica/Ficha.md) | Consultar el estado de un pedido ficticio citando la fuente. Si dos fuentes se contradicen («En tránsito» y «Entregado»), el programa se detiene sin llamar al modelo y deriva a soporte | [Ficha.md](IA05-3.1-sector-prototipo-con-excepcion-practica/Ficha.md) |
+| [Clasificar con un servicio HTTP local](IA05-3.1-final-microservicio-medido-practica/README.md) | Clasificar mensajes ficticios (pedido, factura, incidencia o revisión) con `cierre.py`: un POST válido devuelve 200 y uno vacío 400 sin llamar al proveedor. Medir veinte casos (20/20 aciertos), con los tokens nuevos y los de caché por separado y el coste facturado sin comprobar | [Ficha.md](IA05-3.1-final-microservicio-medido-practica/Ficha.md) |
 
 ## Requisitos
 
-- Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior.
+- Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior. En la lección 3.1, el servicio de tu sector y el servicio HTTP local necesitan Python 3.11 o posterior.
 - Git.
 - Para los pasos con agente, acceso autorizado a Claude Code. Siempre es opcional.
 - Para medir una llamada real en la lección 3.1, un proyecto de API autorizado. También es opcional.

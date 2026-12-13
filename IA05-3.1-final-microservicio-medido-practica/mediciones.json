@@ -6,8 +6,8 @@
     "categoria": "pedido",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 0,
-    "escritura_cache": 3363,
+    "lectura_cache": 3994,
+    "escritura_cache": 0,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -17,8 +17,8 @@
     "categoria": "factura",
     "entrada": 2,
     "salida": 54,
-    "lectura_cache": 0,
-    "escritura_cache": 3357,
+    "lectura_cache": 2593,
+    "escritura_cache": 1395,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -28,8 +28,8 @@
     "categoria": "incidencia",
     "entrada": 2,
     "salida": 56,
-    "lectura_cache": 0,
-    "escritura_cache": 3360,
+    "lectura_cache": 2593,
+    "escritura_cache": 1398,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -39,8 +39,8 @@
     "categoria": "revisión",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 0,
-    "escritura_cache": 3358,
+    "lectura_cache": 2593,
+    "escritura_cache": 1396,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -50,8 +50,8 @@
     "categoria": "pedido",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 739,
+    "lectura_cache": 2593,
+    "escritura_cache": 1401,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -61,8 +61,8 @@
     "categoria": "factura",
     "entrada": 2,
     "salida": 54,
-    "lectura_cache": 2624,
-    "escritura_cache": 732,
+    "lectura_cache": 2593,
+    "escritura_cache": 1394,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -72,8 +72,8 @@
     "categoria": "incidencia",
     "entrada": 2,
     "salida": 56,
-    "lectura_cache": 2624,
-    "escritura_cache": 735,
+    "lectura_cache": 2593,
+    "escritura_cache": 1397,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -83,8 +83,8 @@
     "categoria": "pedido",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 744,
+    "lectura_cache": 2593,
+    "escritura_cache": 1406,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -93,9 +93,9 @@
     "http": 200,
     "categoria": "pedido",
     "entrada": 2,
-    "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 739,
+    "salida": 215,
+    "lectura_cache": 2593,
+    "escritura_cache": 1401,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -105,8 +105,8 @@
     "categoria": "factura",
     "entrada": 2,
     "salida": 54,
-    "lectura_cache": 2624,
-    "escritura_cache": 739,
+    "lectura_cache": 2593,
+    "escritura_cache": 1401,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -116,8 +116,8 @@
     "categoria": "incidencia",
     "entrada": 2,
     "salida": 56,
-    "lectura_cache": 2624,
-    "escritura_cache": 733,
+    "lectura_cache": 2593,
+    "escritura_cache": 1395,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -127,8 +127,8 @@
     "categoria": "revisión",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 733,
+    "lectura_cache": 2593,
+    "escritura_cache": 1395,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -138,8 +138,8 @@
     "categoria": "revisión",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 737,
+    "lectura_cache": 2593,
+    "escritura_cache": 1399,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -149,8 +149,8 @@
     "categoria": "pedido",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 739,
+    "lectura_cache": 2593,
+    "escritura_cache": 1401,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -160,8 +160,8 @@
     "categoria": "factura",
     "entrada": 2,
     "salida": 54,
-    "lectura_cache": 2624,
-    "escritura_cache": 739,
+    "lectura_cache": 2593,
+    "escritura_cache": 1401,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -171,8 +171,8 @@
     "categoria": "incidencia",
     "entrada": 2,
     "salida": 56,
-    "lectura_cache": 2624,
-    "escritura_cache": 737,
+    "lectura_cache": 2593,
+    "escritura_cache": 1399,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -182,8 +182,8 @@
     "categoria": "pedido",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 736,
+    "lectura_cache": 2593,
+    "escritura_cache": 1398,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -193,8 +193,8 @@
     "categoria": "factura",
     "entrada": 2,
     "salida": 54,
-    "lectura_cache": 2624,
-    "escritura_cache": 736,
+    "lectura_cache": 2593,
+    "escritura_cache": 1398,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -204,8 +204,8 @@
     "categoria": "incidencia",
     "entrada": 2,
     "salida": 56,
-    "lectura_cache": 2624,
-    "escritura_cache": 742,
+    "lectura_cache": 2593,
+    "escritura_cache": 1404,
     "modelo": "claude-sonnet-5-5"
   },
   {
@@ -215,8 +215,8 @@
     "categoria": "revisión",
     "entrada": 2,
     "salida": 55,
-    "lectura_cache": 2624,
-    "escritura_cache": 734,
+    "lectura_cache": 2593,
+    "escritura_cache": 1396,
     "modelo": "claude-sonnet-5-5"
   }
 ]
