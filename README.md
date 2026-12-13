@@ -1,6 +1,6 @@
 # Competalia · IA05 · Prácticas
 
-Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1, 2.2, 2.4 y 3.1). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
+Prácticas del módulo IA05 (lecciones 1.3, 1.4, 2.1, 2.2, 2.4, 3.1 y 3.2). Cada carpeta es un proyecto independiente. Las que tienen `README.md` explican ahí qué hay que hacer y enlazan el resto de su documentación. Las que no lo tienen se enlazan directamente a su archivo de inicio. Todos los datos son ficticios.
 
 ## Lección 1.3
 
@@ -64,9 +64,15 @@ Las seis primeras prácticas usan dos programas pequeños que generan etiquetas 
 | [Servicio de tu sector con una excepción](IA05-3.1-sector-prototipo-con-excepcion-practica/Ficha.md) | Consultar el estado de un pedido ficticio citando la fuente. Si dos fuentes se contradicen («En tránsito» y «Entregado»), el programa se detiene sin llamar al modelo y deriva a soporte | [Ficha.md](IA05-3.1-sector-prototipo-con-excepcion-practica/Ficha.md) |
 | [Clasificar con un servicio HTTP local](IA05-3.1-final-microservicio-medido-practica/README.md) | Clasificar mensajes ficticios (pedido, factura, incidencia o revisión) con `cierre.py`: un POST válido devuelve 200 y uno vacío 400 sin llamar al proveedor. Medir veinte casos (20/20 aciertos), con los tokens nuevos y los de caché por separado y el coste facturado sin comprobar | [Ficha.md](IA05-3.1-final-microservicio-medido-practica/Ficha.md) |
 
+## Lección 3.2 · Responder con documentos y comprobar la cita
+
+| Proyecto | De qué trata | Empieza por |
+| --- | --- | --- |
+| [Responde con documentos y comprueba la cita](IA05-3.2-comprueba-la-cita-plantilla-v2/README.md) | Responder a preguntas de soporte solo con los pasajes recuperados de manuales ficticios. Corregir una búsqueda que confunde el BR-4 con el BR-40, comprobar con `rag.py` que cada respuesta cita su pasaje exacto y que responde «No consta» si no hay una fuente autorizada (5/5 y 5/5), y repetirlo con dos preguntas nuevas (6/6 y 6/6) | [EMPIEZA-AQUI.md](IA05-3.2-comprueba-la-cita-plantilla-v2/EMPIEZA-AQUI.md) |
+
 ## Requisitos
 
-- Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior. En la lección 3.1, el servicio de tu sector y el servicio HTTP local necesitan Python 3.11 o posterior.
+- Python 3. Las prácticas de la imprenta necesitan Python 3.10 o posterior. En la lección 3.1, el servicio de tu sector y el servicio HTTP local necesitan Python 3.11 o posterior, igual que la práctica de la lección 3.2.
 - Git.
 - Para los pasos con agente, acceso autorizado a Claude Code. Siempre es opcional.
 - Para medir una llamada real en la lección 3.1, un proyecto de API autorizado. También es opcional.
