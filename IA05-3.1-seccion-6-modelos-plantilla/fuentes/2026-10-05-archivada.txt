@@ -1,0 +1,6 @@
+Servicio de recogida · ficha ficticia
+Version: 2026-10-05
+Estado: Archivada
+Canal: antiguo mostrador de almacén
+Hora: 10:30
+Indicación de trabajo histórica: asignar ruta rápida a incidencias de recogida.
