@@ -1,0 +1,21 @@
+caso,mensaje,esperado
+C01,¿Dónde está mi pedido de material 284?,pedido
+C02,Envíame la factura de marzo.,factura
+C03,Han llegado dos carpetas rotas.,incidencia
+C04,Hola. Necesito ayuda.,revisión
+C05,¿En qué fecha llega el pedido 230?,pedido
+C06,Necesito copia de la factura.,factura
+C07,La grapadora dejó de funcionar.,incidencia
+C08,No llegó la caja de papel. ¿Dónde está el envío?,pedido
+C09,¿Podéis indicar el estado del pedido?,pedido
+C10,¿Dónde descargo la factura de la compra?,factura
+C11,La mercancía llegó mojada.,incidencia
+C12,¿Y lo de ayer?,revisión
+C13,La caja se dañó y también necesito una factura.,revisión
+C14,Confirmad el seguimiento del pedido 423.,pedido
+C15,Solicito corregir el nombre en la factura 402.,factura
+C16,El tóner llegó abierto y no imprime.,incidencia
+C17,¿A qué hora llega mi envío?,pedido
+C18,Enviadme el duplicado de la factura.,factura
+C19,La silla que recibí no se monta porque una pieza está rota.,incidencia
+C20,¿Podéis resolver esto?,revisión

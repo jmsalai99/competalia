@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IA05 · Clasificador de soporte",
+  "type": "object",
+  "required": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "C01": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C02": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C03": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C04": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C05": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C06": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C07": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C08": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C09": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C10": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C11": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C12": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C13": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C14": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C15": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C16": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C17": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C18": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C19": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    },
+    "C20": {
+      "type": "string",
+      "enum": [
+        "pedido",
+        "factura",
+        "incidencia",
+        "revisión"
+      ]
+    }
+  }
+}
