@@ -1,0 +1,21 @@
+caso,mensaje,esperado
+C01,¿Cuándo sale de almacén el pedido 615?,pedido
+C02,Necesito la factura de la compra de octubre.,factura
+C03,El monitor llegó con la pantalla rajada.,incidencia
+C04,Buenos días.,revisión
+C05,Pasadme el número de seguimiento del pedido 772.,pedido
+C06,La factura 318 tiene mal el importe. Enviad una corregida.,factura
+C07,El teclado no enciende desde ayer.,incidencia
+C08,Quiero saber qué día me entregan el pedido 540.,pedido
+C09,¿Me podéis mandar la factura en PDF?,factura
+C10,La impresora hace ruido y atasca el papel.,incidencia
+C11,Tengo una duda.,revisión
+C12,¿Sigue en reparto el pedido 468?,pedido
+C13,El pedido 801 llegó incompleto y además falta la factura.,revisión
+C14,No encuentro la factura del pedido 233. ¿Dónde se descarga?,factura
+C15,La lámpara vino con el pie doblado.,incidencia
+C16,¿Qué pasó con lo mío?,revisión
+C17,El ratón funciona a ratos y quiero saber cuándo llega el pedido 906.,revisión
+C18,Enviad la factura rectificativa del pedido 150.,factura
+C19,El cable del cargador llegó pelado.,incidencia
+C20,¿Hay novedades?,revisión

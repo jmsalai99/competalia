@@ -1,0 +1,23 @@
+> python practica.py fallo
+C13 · La caja se dañó y también necesito una factura.
+RECHAZADO · Una categoría no pertenece al esquema.
+El caso mezcla dos intenciones. Ruta prevista: revisión humana.
+(código de salida 2)
+
+> python practica.py verificar
+Lote: 20 casos | cuatro categorías | identificadores sin duplicados.
+Claude Sonnet 5.5: 19/20 | C13: revisión
+GPT-6.2 Sol: 20/20 | C13: revisión
+Gemini 4 Neon (Low): 20/20 | C13: revisión
+C13: el caso mixto queda para revisión; la aplicación no tramita pedidos.
+
+
+> python validar_esquema.py claude.json gpt.json gemini.json
+claude.json: formato válido · 19/20 · revisar: C09 (dio revisión, esperado pedido)
+gpt.json: formato válido · 20/20 · revisar: ninguno
+gemini.json: formato válido · 20/20 · revisar: ninguno
+
+> python validar_esquema.py evidencia/opus-5.5-intento-{1,2,3}.json
+evidencia/opus-5.5-intento-1.json: formato válido · 20/20 · revisar: ninguno
+evidencia/opus-5.5-intento-2.json: formato válido · 20/20 · revisar: ninguno
+evidencia/opus-5.5-intento-3.json: formato válido · 20/20 · revisar: ninguno
