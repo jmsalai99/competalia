@@ -1,0 +1,86 @@
+[
+  {
+    "id": "C1",
+    "pregunta": "¿Cada cuánto se limpia el filtro del BR-4?",
+    "evidencia": {
+      "archivo": "02-br-4-filtro.md",
+      "seccion": "§2",
+      "pasaje": "Limpia el filtro cada 90 días."
+    }
+  },
+  {
+    "id": "C2",
+    "pregunta": "¿Qué indica el manual de filtro del BR-40?",
+    "evidencia": {
+      "archivo": "01-br-40-filtro.md",
+      "seccion": "§2",
+      "pasaje": "Limpia el filtro cada 30 días."
+    }
+  },
+  {
+    "id": "C3",
+    "pregunta": "¿Cómo reiniciar el BR-40?",
+    "evidencia": {
+      "archivo": "03-br-40-reinicio.md",
+      "seccion": "§4",
+      "pasaje": "Mantén el botón pulsado 5 segundos."
+    }
+  },
+  {
+    "id": "C4",
+    "pregunta": "¿Cómo reiniciar el BR-60?",
+    "evidencia": {
+      "archivo": "08-br-60-reinicio.md",
+      "seccion": "§4",
+      "pasaje": "Mantén el botón pulsado 6 segundos."
+    }
+  },
+  {
+    "id": "C5",
+    "pregunta": "¿Cuándo limpio el filtro del BR-12?",
+    "evidencia": {
+      "archivo": "10-br-12-filtro.md",
+      "seccion": "§2",
+      "pasaje": "Limpia el filtro cada 60 días."
+    }
+  },
+  {
+    "id": "C6",
+    "pregunta": "¿Cada cuánto se limpia el filtro del BR-60?",
+    "evidencia": {
+      "archivo": "07-br-60-filtro.md",
+      "seccion": "§2",
+      "pasaje": "Limpia el filtro cada 45 días."
+    }
+  },
+  {
+    "id": "N1",
+    "pregunta": "¿Cuándo limpio el filtro del BR-99?",
+    "evidencia": null
+  },
+  {
+    "id": "N2",
+    "pregunta": "¿Cómo reiniciar el BR-88?",
+    "evidencia": null
+  },
+  {
+    "id": "N3",
+    "pregunta": "¿Cómo reinicio el BR-12?",
+    "evidencia": null
+  },
+  {
+    "id": "N4",
+    "pregunta": "¿Qué diagnóstico hizo el BR-40?",
+    "evidencia": null
+  },
+  {
+    "id": "N5",
+    "pregunta": "¿Qué garantía tiene el BR-60?",
+    "evidencia": null
+  },
+  {
+    "id": "N6",
+    "pregunta": "¿Cada cuánto se limpia el filtro del BR-6?",
+    "evidencia": null
+  }
+]
