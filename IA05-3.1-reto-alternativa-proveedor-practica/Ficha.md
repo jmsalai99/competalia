@@ -9,4 +9,4 @@ Usa Python 3.11 o posterior. Para el paso normal necesitas una sesión autorizad
 
 | Entrada e ID | Error observado | Qué se conserva | Alternativa y responsable | Reintento sin duplicación |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| «¿Dónde está mi pedido de material 284?» · MSG-284 (dato ficticio) | Proveedor no disponible: conexión rechazada en un puerto local reservado sin servicio (fallo controlado) | El ID y el mensaje íntegro, en la tabla `pendientes` de la cola SQLite | Revisión manual; responsable: una persona del equipo de atención. Pedidos tramitados: 0 | Al repetir la misma solicitud responde «ya estaba en cola»; la cola sigue con 1 pendiente (ID como clave primaria e `INSERT OR IGNORE`) |
