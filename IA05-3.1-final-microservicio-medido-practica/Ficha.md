@@ -9,4 +9,4 @@ Usa Python 3.11 o posterior, Claude Code con una sesión autorizada y datos fict
 
 | Modelo | Aciertos | Tokens nuevos / caché | Coste comprobado | Revisión pendiente |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| claude-sonnet-5-5 | 20/20 | Nuevos: 40 de entrada y 1260 de salida / Caché: 53 261 de lectura y 26 575 de escritura | No comprobado: esta ruta no informa del precio por petición | 4 casos derivados a revisión (C04, C12, C13 y C20); consultar el coste en el panel de la cuenta |
