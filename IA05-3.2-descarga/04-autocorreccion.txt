@@ -1,0 +1,9 @@
+﻿IA05-3.2 · 3.2 Responder con tus documentos (RAG)
+
+Comprueba la coincidencia exacta del modelo y evita atribuir al Z3 un dato sin fuente.
+
+Si algo no coincide, vuelve a la copia de inicio, identifica el dato que cambia y repite la prueba. Si falta un requisito, apunta a quién consultarías y qué le preguntarías.
+
+Busca el modelo exacto y localiza la frase que permite responder.
+
+La IA puede resumir el fragmento recuperado y señalar qué parte de la pregunta sigue abierta.

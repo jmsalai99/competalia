@@ -1,0 +1,17 @@
+﻿IA05-3.2 · 3.2 Responder con tus documentos (RAG)
+
+Mi criterio antes de consultar
+
+Mi propuesta inicial
+
+Mi petición al asistente (si lo uso)
+
+Respuesta obtenida o solución manual
+
+Dato de la fuente que confirma o contradice la propuesta
+
+Decisión y motivo
+
+Qué cambia en el segundo caso
+
+Qué debe mantenerse y cómo lo comprobé

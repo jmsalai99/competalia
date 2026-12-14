@@ -1,0 +1,9 @@
+﻿IA05-3.2 · 3.2 Responder con tus documentos (RAG)
+
+Manual A, página 3, Z2 admite 5 kg. Manual B, página 8, Z20 admite 8 kg. Elige la fuente para Z2 y responde con cita. Repite con Z3.
+
+Antes de usar la IA, anota un criterio que puedas comprobar por tu cuenta. Conserva una copia sin editar.
+
+En papel, subraya el fragmento aplicable y escribe la cita al lado de tu respuesta.
+
+Guarda tu primera propuesta en 02-entrega.txt. Abre 03-cambio.txt después.

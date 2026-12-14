@@ -1,0 +1,38 @@
+{
+  "E01": {
+    "cita": "Manual BR-40 §2",
+    "valor": 30
+  },
+  "E02": {
+    "cita": "Manual BR-4 §2",
+    "valor": 90
+  },
+  "E03": {
+    "cita": "Manual BR-40 §4",
+    "valor": 5
+  },
+  "E04": {
+    "cita": "NO CONSTA",
+    "valor": null
+  },
+  "E06": {
+    "cita": "NO CONSTA",
+    "valor": null
+  },
+  "E07": {
+    "cita": "NO CONSTA",
+    "valor": null
+  },
+  "E08": {
+    "cita": "NO CONSTA",
+    "valor": null
+  },
+  "E09": {
+    "cita": "Manual BR-4 §2",
+    "valor": 90
+  },
+  "E10": {
+    "cita": "Manual BR-40 §4",
+    "valor": 5
+  }
+}

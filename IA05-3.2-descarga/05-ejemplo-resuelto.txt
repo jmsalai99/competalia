@@ -1,0 +1,15 @@
+﻿IA05-3.2 · 3.2 Responder con tus documentos (RAG)
+
+Primer caso
+
+Para Z2 cito el manual A, página 3, que admite 5 kg. Los 8 kg del manual B son de Z20. Ninguno aporta un límite para Z3, así que solicito su manual.
+
+Segundo caso
+
+Pido el identificador de edición y la fecha de vigencia aplicable al equipo. Mantengo pendientes los 5 y 6 kg hasta confirmar qué documento corresponde.
+
+
+
+Recuperación
+
+Si aparece Z20 al buscar Z2, exige coincidencia completa del identificador y vuelve a cotejar la página citada.

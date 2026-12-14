@@ -1,0 +1,10 @@
+﻿Práctica IA05-3.2
+
+Un cliente pregunta cuándo debe limpiar el filtro y el buscador ofrece dos manuales con nombres parecidos.
+
+Abre EMPIEZA-AQUI.md.
+Abre el laboratorio y coteja cada cita con manuales.md antes de usarla.
+Puedes revisar los manuales y las respuestas incluidas sin una cuenta de IA.
+
+Antes de ver el resultado, guarda tu criterio y un ejemplo con el que puedas comprobarlo.
+Busca el código completo y comprueba la sección, el dato y el perfil autorizado.
